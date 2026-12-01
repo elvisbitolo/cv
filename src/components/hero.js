@@ -12,7 +12,7 @@ export function Hero({ profile }) {
         <div className="max-w-3xl">
           <div className="mb-5 inline-flex animate-fade-up items-center gap-2 rounded-full border border-moss/20 bg-moss/10 px-3 py-2 text-sm font-semibold text-moss" style={{ animationDelay: "60ms" }}>
             <span className="h-2 w-2 animate-pulse-soft rounded-full bg-moss" aria-hidden="true" />
-            Available for freelance projects · Nairobi, Kenya
+            Open to software roles and selected client projects · Nairobi, Kenya
           </div>
           <h1 className="animate-fade-up text-balance text-4xl font-black leading-tight text-ink sm:text-5xl lg:text-6xl" style={{ animationDelay: "140ms" }}>
             I build websites and web apps that make your next step easier.
