@@ -257,6 +257,7 @@
       stack: ["Next.js", "React", "Tailwind CSS", "Netlify", "SEO"],
       github: "",
       live: "https://better-tomorrow-school.netlify.app",
+      caseStudy: "/projects/better-tomorrow-school",
       image: "/images/projects/better-tomorrow-school.webp",
       imageAlt: "Better Tomorrow School website homepage"
     },
@@ -268,6 +269,7 @@
       stack: ["Next.js", "React", "Firebase", "Vercel", "SEO"],
       github: "",
       live: "https://brilliant-angel-cbo.vercel.app",
+      caseStudy: "/projects/brilliant-angels-academy",
       image: "/images/projects/brilliant-angel-cbo.webp",
       imageAlt: "Brilliant Angels Academy website homepage"
     },
@@ -279,6 +281,7 @@
       stack: ["Next.js", "React", "Tailwind CSS", "M-Pesa", "SEO"],
       github: "",
       live: "https://austine-omondi.vercel.app",
+      caseStudy: "/projects/austine-omondi-campaign",
       image: "/images/projects/austine-omondi.webp",
       imageAlt: "Austine Omondi campaign website homepage"
     },
@@ -289,7 +292,8 @@
         "Community platform for the Githogoro area with neighborhood chat, a local job board, business directory, live map of services, video feed, and emergency alerts.",
       stack: ["Next.js", "React", "Firebase", "Tailwind CSS", "Vercel"],
       github: "",
-      live: "https://githogoro.vercel.app"
+      live: "https://githogoro.vercel.app",
+      caseStudy: "/projects/githogoro-connect"
     },
     {
       title: "AWS VPC Terraform Project",
