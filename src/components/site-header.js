@@ -7,8 +7,9 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 const navItems = [
   { label: "Services", href: "/services" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Work", href: "/#projects" },
-  { label: "Resume", href: "/#resume" },
+  { label: "Work", href: "/projects" },
+  { label: "Hire me", href: "/hire-me" },
+  { label: "Resume", href: "/hire-me#experience" },
   { label: "Contact", href: "/#contact" }
 ];
 
