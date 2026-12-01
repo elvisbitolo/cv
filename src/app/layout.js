@@ -99,7 +99,7 @@ export const metadata = {
       "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
 
     description:
-      "Freelance web developer in Nairobi, Kenya building fast, modern websites with Next.js, React, Firebase, and M-Pesa integration.",
+      "Software and web developer in Nairobi, Kenya building useful websites and full-stack applications with JavaScript, React and Next.js.",
 
     images: ["/images/og-image.jpg"]
   },
