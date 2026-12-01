@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import Reveal from "./reveal";
 
@@ -61,6 +62,11 @@ export function ProjectsSection({ projects }) {
             </Reveal>
           ))}
         </div>
+        <div className="mt-8 flex justify-center">
+          <Link href="/projects" className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md border border-ink/20 px-5 py-3 text-sm font-bold transition hover:border-copper hover:text-copper">
+            Explore all projects <ArrowUpRight size={16} />
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -86,9 +92,9 @@ function ProjectDetails({ project, featured = false }) {
       </div>
       <div className={`flex flex-wrap gap-2 ${featured ? "mt-7" : "mt-auto pt-7"}`}>
         {project.caseStudy ? (
-          <a href={project.caseStudy} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-white transition hover:bg-moss dark:bg-copper dark:text-white dark:hover:bg-moss">
+          <Link href={project.caseStudy} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-white transition hover:bg-moss dark:bg-copper dark:text-white dark:hover:bg-moss">
             Case study <ArrowUpRight size={15} />
-          </a>
+          </Link>
         ) : null}
         {project.live ? (
           <a href={project.live} target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg border border-ink/15 bg-surface px-4 py-2 text-xs font-bold text-ink transition hover:border-copper hover:text-copper">
