@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, BriefcaseBusiness, Code2, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Code2, Download, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { profile } from "@/lib/profile-data";
