@@ -12,29 +12,29 @@ export function Hero({ profile }) {
         <div className="max-w-3xl">
           <div className="mb-5 inline-flex animate-fade-up items-center gap-2 rounded-full border border-moss/20 bg-moss/10 px-3 py-2 text-sm font-semibold text-moss" style={{ animationDelay: "60ms" }}>
             <span className="h-2 w-2 animate-pulse-soft rounded-full bg-moss" aria-hidden="true" />
-            Available for freelance projects · Nairobi, Kenya
+            Open to software roles and selected client projects · Nairobi, Kenya
           </div>
           <h1 className="animate-fade-up text-balance text-4xl font-black leading-tight text-ink sm:text-5xl lg:text-6xl" style={{ animationDelay: "140ms" }}>
-            Hi, I&apos;m Elvis. I build websites that help businesses grow.
+            I build websites and web apps that make your next step easier.
           </h1>
           <p className="mt-4 animate-fade-up text-balance text-xl font-semibold text-copper sm:text-2xl" style={{ animationDelay: "220ms" }}>
-            Full Stack &amp; AI-Assisted Developer
+            Software Developer · Web &amp; Full-Stack Applications
           </p>
           <p className="mt-6 max-w-2xl animate-fade-up text-balance text-base leading-8 text-ink/72 sm:text-lg" style={{ animationDelay: "300ms" }}>
-            Nairobi-based developer building fast, SEO-ready websites, M-Pesa payment flows and web applications with Next.js, React and Firebase.
+            I help businesses and organisations turn unclear digital needs into useful websites and web applications — from the user interface to the backend, integrations and launch.
           </p>
           <div className="mt-8 flex animate-fade-up flex-wrap gap-3" style={{ animationDelay: "380ms" }}>
             <ButtonLink href="/#contact">
-              Get a fixed-price quote
+              Tell me about your project
               <ArrowUpRight size={17} />
             </ButtonLink>
-            <ButtonLink href="/#projects" variant="secondary">
+            <ButtonLink href="/projects" variant="secondary">
               View work
             </ButtonLink>
           </div>
           <div className="mt-4 flex animate-fade-up flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink/60" style={{ animationDelay: "440ms" }}>
             <Link href="/pricing" className="focus-ring inline-flex items-center gap-1 rounded-md hover:text-copper">
-              See packages
+              Explore services
               <ArrowUpRight size={14} />
             </Link>
             <a href="#resume" className="focus-ring rounded-md hover:text-copper">
@@ -61,7 +61,7 @@ export function Hero({ profile }) {
 
           <div className="mt-8 grid grid-cols-2 gap-3 border-t border-ink/10 pt-6 sm:grid-cols-4">
             {[
-              ["10+", "Projects shipped"],
+              ["10+", "Projects & builds"],
               ["Next.js", "React & Firebase"],
               ["M-Pesa", "Payments & donations"],
               ["SEO", "Search-ready builds"]
