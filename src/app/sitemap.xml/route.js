@@ -1,57 +1,39 @@
 import { servicePages } from "@/lib/service-pages";
+import { projectCaseStudies } from "@/lib/project-case-studies";
 import { SITE_URL } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
-export function GET() {
-  const siteUrl = SITE_URL;
-  const lastmod = new Date().toISOString();
+function escapeXml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
 
-  const serviceUrls = servicePages
-    .map(
-      (page) => `  <url>
-    <loc>${siteUrl}/services/${page.slug}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>`
-    )
+export function GET() {
+  const staticPaths = [
+    "",
+    "/services",
+    "/pricing",
+    "/hire-me",
+    "/projects",
+    "/mpesa-in-48-hours",
+    "/projects/christas-speakeasy",
+    ...projectCaseStudies.map((project) => `/projects/${project.slug}`),
+    ...servicePages.map((page) => `/services/${page.slug}`)
+  ];
+
+  const uniquePaths = [...new Set(staticPaths)];
+  const urls = uniquePaths
+    .map((path) => `  <url><loc>${escapeXml(`${SITE_URL}${path}`)}</loc></url>`)
     .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>${siteUrl}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>${siteUrl}/images/elvis.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>${siteUrl}/images/og-image.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>${siteUrl}/services</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/pricing</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteUrl}/mpesa-in-48-hours</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-${serviceUrls}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
 </urlset>`;
 
   return new Response(xml, {
