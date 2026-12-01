@@ -50,36 +50,24 @@ export const metadata = {
 
   title: {
     default:
-      "Elvis Bitolo Khanyanga | Freelance Web Developer in Nairobi, Kenya",
+      "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
     template: "%s | Elvis Bitolo Khanyanga"
   },
 
   description:
-    "Freelance web developer in Nairobi, Kenya building fast, modern websites with Next.js, React, and Firebase. Website design, M-Pesa integration, SEO, and Google Business Profile setup for Kenyan businesses and CBOs.",
+    "Nairobi-based software and web developer building business websites and full-stack web applications with JavaScript, React and Next.js. Explore client projects, technical skills and ways to work together.",
 
   keywords: [
-    "freelance web developer Nairobi",
+    "Elvis Bitolo",
+    "software developer Nairobi",
     "web developer Kenya",
-    "website developer Kenya",
-    "web design Nairobi",
-    "website development Kenya",
+    "full-stack JavaScript developer",
+    "Next.js developer Kenya",
+    "React developer Nairobi",
     "freelance web developer Kenya",
-    "Next.js developer Nairobi",
-    "React developer Kenya",
-    "full stack developer Nairobi",
-    "software developer Kenya",
-    "hire web developer Kenya",
-    "M-Pesa website integration",
-    "CBO website Kenya",
-    "school website Kenya",
-    "campaign website Kenya",
-    "SEO Kenya",
-    "Google Business Profile setup Kenya",
-    "website developer",
-    "frontend developer",
-    "backend developer",
-    "AI-assisted development",
-    "Elvis Bitolo"
+    "business website development",
+    "M-Pesa integration Kenya",
+    "web application development"
   ],
 
   openGraph: {
@@ -89,10 +77,10 @@ export const metadata = {
     siteName: "Elvis Bitolo Khanyanga",
 
     title:
-      "Elvis Bitolo Khanyanga | Freelance Web Developer in Nairobi, Kenya",
+      "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
 
     description:
-      "Freelance web developer in Nairobi, Kenya building fast, modern websites with Next.js, React, Firebase, and M-Pesa integration.",
+      "Software and web developer in Nairobi, Kenya. I build useful websites and full-stack web applications with JavaScript, React and Next.js.",
 
     images: [
       {
@@ -200,10 +188,10 @@ export default function RootLayout({ children }) {
               "url": SITE_URL,
 
               "jobTitle":
-                "Website Developer & Full-Stack Software Developer",
+                "Software Developer and Freelance Web Developer",
 
               "description":
-                "Website developer and full-stack software developer based in Nairobi, Kenya, building modern websites and web applications with JavaScript, React, Next.js, Firebase, and other modern web technologies.",
+                "Software and web developer based in Nairobi, Kenya, building business websites and full-stack web applications with JavaScript, React, Next.js, Firebase and PostgreSQL.",
 
               "email": "mailto:elvisbitolo11@gmail.com",
 
@@ -230,7 +218,8 @@ export default function RootLayout({ children }) {
                 "https://github.com/elvisbitolo",
                 "https://www.linkedin.com/in/elvis-bitolo/",
                 "https://medium.com/@elvisbitolo11",
-                "https://www.youtube.com/@ElvisBitolo-7"
+                "https://www.youtube.com/@ElvisBitolo-7",
+                "https://x.com/bitol80319"
               ],
 
               /*
@@ -339,7 +328,7 @@ export default function RootLayout({ children }) {
               "alternateName": ["Elvis Bitolo", new URL(SITE_URL).hostname],
               "inLanguage": "en",
               "description":
-                "Portfolio of Elvis Bitolo Khanyanga, a freelance web developer and full-stack software developer based in Nairobi, Kenya.",
+                "Portfolio of Elvis Bitolo Khanyanga, a Nairobi-based software developer building websites and full-stack web applications.",
               "publisher": {
                 "@id": `${SITE_URL}/#person`
               }
