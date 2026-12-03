@@ -92,7 +92,7 @@ function ProjectDetails({ project, featured = false }) {
       </div>
       <div className={`flex flex-wrap gap-2 ${featured ? "mt-7" : "mt-auto pt-7"}`}>
         {project.caseStudy ? (
-          <Link href={project.caseStudy} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-white transition hover:bg-moss dark:bg-copper dark:text-white dark:hover:bg-moss">
+          <Link href={project.caseStudy} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-white transition hover:bg-moss dark:bg-[#8B3F26] dark:text-white dark:hover:bg-[#71321F]">
             Case study <ArrowUpRight size={15} />
           </Link>
         ) : null}

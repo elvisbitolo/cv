@@ -29,7 +29,7 @@ export default function ProjectsPage() {
             <h1 className="mt-4 max-w-4xl text-balance text-4xl font-black leading-tight sm:text-6xl">Work built around real people and practical problems.</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-ink/70">Explore client websites and full-stack products. Each case study explains the need behind the work, the approach I took and what the finished experience includes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contact" className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-moss dark:bg-white dark:text-ink">Discuss a project <ArrowUpRight size={16} /></Link>
+              <Link href="/#contact" className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-moss dark:bg-[#8B3F26] dark:text-white dark:hover:bg-[#71321F]">Discuss a project <ArrowUpRight size={16} /></Link>
               <Link href="/hire-me" className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md border border-ink/20 px-5 py-3 text-sm font-bold hover:border-copper hover:text-copper">Hiring? View my profile</Link>
             </div>
           </div>
@@ -47,7 +47,7 @@ export default function ProjectsPage() {
                 <p className="mt-4 leading-7 text-ink/70">A members-only community platform connecting subscription access, member experiences, community spaces and live video lounges for Secret Yarnery.</p>
                 <p className="mt-4 text-xs font-bold leading-6 text-ink/55">Next.js · JavaScript · Supabase · PostgreSQL · Shopify · Jitsi · Vercel</p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="/projects/christas-speakeasy" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md bg-ink px-4 py-2 text-xs font-bold text-white dark:bg-white dark:text-ink">Read case study <ArrowUpRight size={15} /></Link>
+                  <Link href="/projects/christas-speakeasy" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md bg-ink px-4 py-2 text-xs font-bold text-white dark:bg-[#8B3F26] dark:text-white dark:hover:bg-[#71321F]">Read case study <ArrowUpRight size={15} /></Link>
                   <a href="https://christasspeakeasy.com" target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/15 px-4 py-2 text-xs font-bold">Visit live site <ExternalLink size={14} /></a>
                 </div>
               </div>
@@ -67,7 +67,7 @@ export default function ProjectsPage() {
                 <p className="mt-3 text-sm leading-7 text-ink/68">{project.summary}</p>
                 <p className="mt-4 text-xs font-semibold leading-6 text-ink/50">{project.stack.join(" · ")}</p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                  <Link href={`/projects/${project.slug}`} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md bg-ink px-4 py-2 text-xs font-bold text-white dark:bg-white dark:text-ink">Read case study <ArrowUpRight size={15} /></Link>
+                  <Link href={`/projects/${project.slug}`} className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md bg-ink px-4 py-2 text-xs font-bold text-white dark:bg-[#8B3F26] dark:text-white dark:hover:bg-[#71321F]">Read case study <ArrowUpRight size={15} /></Link>
                   {project.live ? <a href={project.live} target="_blank" rel="noreferrer" className="focus-ring inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/15 px-4 py-2 text-xs font-bold">Live site <ExternalLink size={14} /></a> : null}
                 </div>
               </div>
