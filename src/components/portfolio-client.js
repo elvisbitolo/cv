@@ -43,20 +43,35 @@ export function PortfolioClient() {
         <SkillsSection profile={siteProfile} />
         <ResumeSection profile={siteProfile} />
         <ContactSection profile={siteProfile} />
-        <section className="border-t border-ink/10 bg-paper py-16">
-          <div className="section-shell max-w-3xl">
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-copper">Client validation</p>
-            <h2 className="mt-3 text-balance text-3xl font-black sm:text-4xl">
-              Shared by a client partner
-            </h2>
-            <div className="mt-6 overflow-hidden rounded-md border border-ink/10 bg-surface p-3">
+        <section
+          aria-labelledby="professional-presence-heading"
+          className="border-t border-ink/10 bg-paper py-16 sm:py-20"
+        >
+          <div className="section-shell">
+            <div className="max-w-2xl">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-copper">
+                Professional presence
+              </p>
+              <h2
+                id="professional-presence-heading"
+                className="mt-3 text-balance text-3xl font-black sm:text-4xl"
+              >
+                Sharing my work and expertise
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-ink/65 sm:text-base">
+                A snapshot of how I present my web development services, share ideas,
+                and connect with people looking to build useful digital products.
+              </p>
+            </div>
+
+            <div className="mt-8 w-full max-w-[500px] overflow-hidden rounded-2xl border border-ink/10 bg-surface p-2 shadow-sm sm:p-3">
               <iframe
-                title="Facebook post about Elvis Bitolo's work"
+                title="Elvis Bitolo's Facebook post about his web development services"
                 src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid02wgTE51q548PvgQG5cec8JPqdG771FVStPyxgqP8Tnss1xnHGH62XF7SKi16KUc6ml%26id%3D61592980267547&show_text=true&width=500"
-                style={{ border: "none", overflow: "hidden", width: "100%" }}
+                style={{ border: "none", overflow: "hidden", width: "100%", display: "block" }}
                 scrolling="no"
-                frameborder="0"
-                allowfullscreen="true"
+                frameBorder="0"
+                allowFullScreen
                 loading="lazy"
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
               />
