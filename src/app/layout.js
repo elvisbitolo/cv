@@ -27,13 +27,6 @@ export const metadata = {
 
   manifest: "/manifest.webmanifest",
 
-  icons: {
-    icon: [
-      { url: "/favicon.svg?v=3", sizes: "any", type: "image/svg+xml" }
-    ],
-    shortcut: "/favicon.svg?v=3",
-    apple: "/apple-icon.png?v=3"
-  },
 
   verification: {
     google: [
