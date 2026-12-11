@@ -18,6 +18,7 @@ const socialLinks = [
     handle: "/elvisbitolo",
     href: "https://github.com/elvisbitolo",
     icon: Github,
+    iconTile: "bg-white text-[#181717]",
     accent: "hover:border-white/50 hover:bg-white/[0.06]"
   },
   {
@@ -25,6 +26,7 @@ const socialLinks = [
     handle: "/in/elvis-bitolo",
     href: "https://www.linkedin.com/in/elvis-bitolo/",
     icon: Linkedin,
+    iconTile: "bg-[#0A66C2] text-white",
     accent: "hover:border-[#0a66c2] hover:bg-[#0a66c2]/10"
   },
   {
@@ -32,6 +34,7 @@ const socialLinks = [
     handle: "@elvisbitolo11",
     href: "https://medium.com/@elvisbitolo11",
     mark: "M",
+    iconTile: "bg-white text-black",
     accent: "hover:border-white/50 hover:bg-white/[0.06]"
   },
   {
@@ -39,6 +42,7 @@ const socialLinks = [
     handle: "@ElvisBitolo-7",
     href: "https://www.youtube.com/@ElvisBitolo-7",
     icon: Youtube,
+    iconTile: "bg-[#FF0033] text-white",
     accent: "hover:border-[#ff0033] hover:bg-[#ff0033]/10"
   },
   {
@@ -46,6 +50,7 @@ const socialLinks = [
     handle: "@bitol80319",
     href: "https://x.com/bitol80319",
     mark: "𝕏",
+    iconTile: "bg-black text-white",
     accent: "hover:border-white/50 hover:bg-white/[0.06]"
   },
   {
@@ -53,6 +58,7 @@ const socialLinks = [
     handle: "Chat with me",
     href: profile.whatsapp,
     icon: MessageCircle,
+    iconTile: "bg-[#25D366] text-white",
     accent: "hover:border-[#25d366] hover:bg-[#25d366]/10"
   }
 ];
@@ -101,7 +107,7 @@ export function SiteFooter() {
             aria-label="Social media profiles"
             className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
           >
-            {socialLinks.map(({ name, handle, href, icon: Icon, mark, accent }) => (
+            {socialLinks.map(({ name, handle, href, icon: Icon, mark, iconTile, accent }) => (
               <a
                 key={name}
                 href={href}
@@ -110,7 +116,7 @@ export function SiteFooter() {
                 aria-label={`${name}: ${handle}`}
                 className={`group flex min-w-0 items-center gap-3 rounded-xl border border-white/20 bg-white/[0.025] px-3 py-4 text-left transition duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:px-4 ${accent}`}
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xl font-black text-white transition group-hover:scale-105">
+                <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg text-xl font-black transition group-hover:scale-105 ${iconTile}`}>
                   {Icon ? <Icon size={23} aria-hidden="true" /> : mark}
                 </span>
                 <span className="min-w-0">
