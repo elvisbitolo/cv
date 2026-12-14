@@ -163,16 +163,28 @@ button, input, textarea { font: inherit; }
 }
 
 
-/* Keep the admin interface readable when the portfolio is in dark mode. */
+/* Admin uses a dark outer canvas with consistently light editor surfaces. */
 .admin-page {
   --ink: 23 25 27;
-  --paper: 17 20 22;
+  --paper: 245 242 236;
   --cloud: 232 229 222;
   --surface: 255 253 249;
   --copper: 169 79 49;
   --moss: 82 107 88;
   color-scheme: light;
-  color: rgb(var(--ink));
+  color: #f2eee7;
+  background-color: #111416 !important;
+}
+
+/* White admin cards must always use dark, readable foreground text. */
+.admin-page .bg-white {
+  color: #17191b;
+}
+
+/* Nested editor panels use a light surface, not the dark outer canvas. */
+.admin-page .bg-paper {
+  background-color: #f5f2ec;
+  color: #17191b;
 }
 
 .admin-page input,
