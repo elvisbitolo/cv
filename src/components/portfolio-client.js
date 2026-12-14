@@ -24,7 +24,7 @@ export function PortfolioClient() {
           getSiteProfile(fallbackProfile),
           getProjects(fallbackProfile.projects)
         ]);
-        setSiteProfile({ ...remoteProfile, projects: remoteProjects });
+        setSiteProfile({ ...remoteProfile, projects: remoteProjects.filter((project) => project.status !== "draft") });
       } catch (error) {
         console.warn("Using fallback portfolio data.", error);
       }
