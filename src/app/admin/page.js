@@ -65,10 +65,12 @@ export default function AdminPage() {
     setStatus("saving");
     try {
       await saveProfile(profile);
+      const orderedProjects = [...projects].sort((a, b) => Number(a.rank || 0) - Number(b.rank || 0));
       const savedProjects = [];
-      for (const [index, project] of projects.entries()) {
-        const id = await saveProject({ ...project, rank: index + 1 });
-        savedProjects.push({ ...project, id, rank: index + 1 });
+      for (const [index, project] of orderedProjects.entries()) {
+        const rank = index + 1;
+        const id = await saveProject({ ...project, rank });
+        savedProjects.push({ ...project, id, rank });
       }
       setProjects(savedProjects);
       setStatus("saved");
