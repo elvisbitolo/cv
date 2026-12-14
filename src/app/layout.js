@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { profile } from "@/lib/profile-data";
 import ScrollProgress from "@/components/scroll-progress";
 
-export const metadata = {
+const baseMetadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "Elvis Bitolo Khanyanga",
 
@@ -385,4 +385,74 @@ export default function RootLayout({ children }) {
       </body>
     </html>
   );
+}
+
+
+function readFirestoreString(fields, key) {
+  const value = fields?.[key]?.stringValue;
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function safeMetadataUrl(value) {
+  if (!value) return "";
+  try {
+    const url = new URL(value, SITE_URL);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+export async function generateMetadata() {
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+  if (!projectId || !apiKey) return baseMetadata;
+
+  try {
+    const endpoint = new URL(
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/databases/(default)/documents/settings/seo`
+    );
+    endpoint.searchParams.set("key", apiKey);
+    const response = await fetch(endpoint, { next: { revalidate: 300 } });
+    if (!response.ok) return baseMetadata;
+
+    const document = await response.json();
+    const fields = document.fields || {};
+    const title = readFirestoreString(fields, "title");
+    const description = readFirestoreString(fields, "description");
+    const ogImage = safeMetadataUrl(readFirestoreString(fields, "ogImage"));
+    const canonicalUrl = safeMetadataUrl(readFirestoreString(fields, "canonicalUrl"));
+
+    if (!title && !description && !ogImage && !canonicalUrl) return baseMetadata;
+
+    const resolvedTitle = title || baseMetadata.title.default;
+    const resolvedDescription = description || baseMetadata.description;
+    const images = ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: resolvedTitle }] : baseMetadata.openGraph.images;
+
+    return {
+      ...baseMetadata,
+      title: { ...baseMetadata.title, default: resolvedTitle },
+      description: resolvedDescription,
+      alternates: {
+        ...baseMetadata.alternates,
+        ...(canonicalUrl ? { canonical: canonicalUrl } : {})
+      },
+      openGraph: {
+        ...baseMetadata.openGraph,
+        title: resolvedTitle,
+        description: resolvedDescription,
+        ...(canonicalUrl ? { url: canonicalUrl } : {}),
+        images
+      },
+      twitter: {
+        ...baseMetadata.twitter,
+        title: resolvedTitle,
+        description: resolvedDescription,
+        images: ogImage ? [ogImage] : baseMetadata.twitter.images
+      }
+    };
+  } catch (error) {
+    console.error("Could not load CMS SEO metadata:", error);
+    return baseMetadata;
+  }
 }
