@@ -3,6 +3,7 @@
 import {
   addDoc,
   collection,
+  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -11,7 +12,8 @@ import {
   serverTimestamp,
   setDoc
 } from "firebase/firestore";
-import { db } from "./firebase";
+import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
+import { db, storage } from "./firebase";
 
 export async function getSiteProfile(fallbackProfile) {
   if (!db) return fallbackProfile;
@@ -34,8 +36,46 @@ export async function saveProfile(profile) {
 
 export async function saveProject(project) {
   if (!db) throw new Error("Firebase is not configured.");
-  const id = project.id || project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  await setDoc(doc(db, "projects", id), project, { merge: true });
+  const generatedId = project.title
+    .trim()
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const id = project.id || generatedId || crypto.randomUUID();
+  await setDoc(
+    doc(db, "projects", id),
+    {
+      ...project,
+      id,
+      title: project.title.trim(),
+      updatedAt: serverTimestamp(),
+      ...(project.createdAt ? {} : { createdAt: serverTimestamp() })
+    },
+    { merge: true }
+  );
+  return id;
+}
+
+export async function deleteProject(projectId) {
+  if (!db) throw new Error("Firebase is not configured.");
+  if (!projectId) return;
+  await deleteDoc(doc(db, "projects", projectId));
+}
+
+export async function uploadProjectImage(file, projectId) {
+  if (!storage) throw new Error("Firebase Storage is not configured.");
+  if (!file || !file.type.startsWith("image/")) {
+    throw new Error("Choose a valid image file.");
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Images must be 5 MB or smaller.");
+  }
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9.-]+/g, "-");
+  const imageRef = ref(storage, `project-images/${projectId}/${Date.now()}-${safeName}`);
+  await uploadBytes(imageRef, file, { contentType: file.type });
+  return getDownloadURL(imageRef);
 }
 
 export async function createContactMessage(message) {
