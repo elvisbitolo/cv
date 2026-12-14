@@ -293,7 +293,9 @@
       stack: ["Next.js", "React", "Firebase", "Tailwind CSS", "Vercel"],
       github: "",
       live: "https://githogoro.vercel.app",
-      caseStudy: "/projects/githogoro-connect"
+      caseStudy: "/projects/githogoro-connect",
+      image: "/images/projects/githogoro-connect.webp",
+      imageAlt: "Githogoro Connect community dashboard showing its navigation, community statistics and quick services"
     },
     {
       title: "AWS VPC Terraform Project",

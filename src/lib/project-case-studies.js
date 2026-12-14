@@ -75,7 +75,9 @@ export const projectCaseStudies = [
       "Video feed and emergency alert features"
     ],
     stack: ["Next.js", "React", "JavaScript", "Firebase", "Tailwind CSS", "Vercel"],
-    live: "https://githogoro.vercel.app"
+    live: "https://githogoro.vercel.app",
+    image: "/images/projects/githogoro-connect.webp",
+    imageAlt: "Githogoro Connect community dashboard showing its navigation, community statistics and quick services"
   }
 ];
 
