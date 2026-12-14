@@ -21,12 +21,21 @@ export async function getSiteProfile(fallbackProfile) {
   return snap.exists() ? { ...fallbackProfile, ...snap.data() } : fallbackProfile;
 }
 
+function normalizeProjects(projects) {
+  return projects.map((project, index) => ({
+    ...project,
+    status: project.status || "published",
+    rank: project.rank ?? index + 1,
+    stack: Array.isArray(project.stack) ? project.stack : []
+  }));
+}
+
 export async function getProjects(fallbackProjects) {
-  if (!db) return fallbackProjects;
+  if (!db) return normalizeProjects(fallbackProjects);
   const projectsQuery = query(collection(db, "projects"), orderBy("rank", "asc"));
   const snap = await getDocs(projectsQuery);
-  if (snap.empty) return fallbackProjects;
-  return snap.docs.map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() }));
+  if (snap.empty) return normalizeProjects(fallbackProjects);
+  return normalizeProjects(snap.docs.map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() })));
 }
 
 export async function saveProfile(profile) {
