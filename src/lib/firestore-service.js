@@ -9,6 +9,7 @@ import {
   getDocs,
   orderBy,
   query,
+  updateDoc,
   serverTimestamp,
   setDoc
 } from "firebase/firestore";
@@ -32,10 +33,13 @@ function normalizeProjects(projects) {
 
 export async function getProjects(fallbackProjects) {
   if (!db) return normalizeProjects(fallbackProjects);
-  const projectsQuery = query(collection(db, "projects"), orderBy("rank", "asc"));
-  const snap = await getDocs(projectsQuery);
+  const snap = await getDocs(collection(db, "projects"));
   if (snap.empty) return normalizeProjects(fallbackProjects);
-  return normalizeProjects(snap.docs.map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() })));
+  return normalizeProjects(
+    snap.docs
+      .map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() }))
+      .sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999))
+  );
 }
 
 export async function saveProfile(profile) {
@@ -52,7 +56,8 @@ export async function saveProject(project) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  const id = project.id || generatedId || crypto.randomUUID();
+  if (!project.title?.trim()) throw new Error("Project title is required.");
+  const id = project.id || `${generatedId || "project"}-${crypto.randomUUID().slice(0, 8)}`;
   await setDoc(
     doc(db, "projects", id),
     {
@@ -94,4 +99,72 @@ export async function createContactMessage(message) {
     createdAt: serverTimestamp(),
     status: "new"
   });
+}
+
+
+export async function getPosts() {
+  if (!db) return [];
+  const snap = await getDocs(collection(db, "posts"));
+  return snap.docs
+    .map((postDoc) => ({ id: postDoc.id, ...postDoc.data() }))
+    .sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
+}
+
+export async function savePost(post) {
+  if (!db) throw new Error("Firebase is not configured.");
+  const slug = (post.slug || post.title || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  if (!post.title?.trim() || !slug || !post.content?.trim()) {
+    throw new Error("Post title, slug and content are required.");
+  }
+  const id = post.id || `${slug}-${crypto.randomUUID().slice(0, 8)}`;
+  await setDoc(doc(db, "posts", id), {
+    ...post,
+    id,
+    slug,
+    title: post.title.trim(),
+    status: post.status || "draft",
+    updatedAt: serverTimestamp(),
+    ...(post.createdAt ? {} : { createdAt: serverTimestamp() })
+  }, { merge: true });
+  return id;
+}
+
+export async function deletePost(postId) {
+  if (!db || !postId) throw new Error("Post ID is required.");
+  await deleteDoc(doc(db, "posts", postId));
+}
+
+export async function getLeads() {
+  if (!db) return [];
+  const snap = await getDocs(collection(db, "leads"));
+  return snap.docs
+    .map((leadDoc) => ({ id: leadDoc.id, ...leadDoc.data() }))
+    .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+}
+
+export async function updateLeadStatus(leadId, status) {
+  if (!db || !leadId) throw new Error("Lead ID is required.");
+  await updateDoc(doc(db, "leads", leadId), { status, updatedAt: serverTimestamp() });
+}
+
+export async function deleteLead(leadId) {
+  if (!db || !leadId) throw new Error("Lead ID is required.");
+  await deleteDoc(doc(db, "leads", leadId));
+}
+
+export async function getSeoSettings() {
+  if (!db) return {};
+  const snap = await getDoc(doc(db, "settings", "seo"));
+  return snap.exists() ? snap.data() : {};
+}
+
+export async function saveSeoSettings(settings) {
+  if (!db) throw new Error("Firebase is not configured.");
+  await setDoc(doc(db, "settings", "seo"), { ...settings, updatedAt: serverTimestamp() }, { merge: true });
 }
