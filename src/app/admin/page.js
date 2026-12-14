@@ -385,6 +385,7 @@ export default function AdminPage() {
       </form>
 
       <div className="section-shell mt-6 grid gap-6">
+        <AdminContentManager />
         <AdminChatInbox />
       </div>
     </main>
