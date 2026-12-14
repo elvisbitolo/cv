@@ -9,6 +9,7 @@ import {
   getDocs,
   orderBy,
   query,
+  where,
   updateDoc,
   serverTimestamp,
   setDoc
@@ -167,4 +168,12 @@ export async function getSeoSettings() {
 export async function saveSeoSettings(settings) {
   if (!db) throw new Error("Firebase is not configured.");
   await setDoc(doc(db, "settings", "seo"), { ...settings, updatedAt: serverTimestamp() }, { merge: true });
+}
+
+
+export async function getPublishedPosts() {
+  if (!db) return [];
+  const postsQuery = query(collection(db, "posts"), where("status", "==", "published"));
+  const snap = await getDocs(postsQuery);
+  return snap.docs.map((postDoc) => ({ id: postDoc.id, ...postDoc.data() }));
 }
