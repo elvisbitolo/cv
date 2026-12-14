@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { Plus, Save, ShieldCheck } from "lucide-react";
+import { Eye, ImagePlus, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
-import { getProjects, getSiteProfile, saveProfile, saveProject } from "@/lib/firestore-service";
+import { deleteProject, getProjects, getSiteProfile, saveProfile, saveProject, uploadProjectImage } from "@/lib/firestore-service";
 import AdminChatInbox from "@/components/admin-chat-inbox";
 import { profile as fallbackProfile } from "@/lib/profile-data";
 import Link from "next/link";
@@ -20,6 +20,7 @@ export default function AdminPage() {
   const [profile, setProfile] = useState(fallbackProfile);
   const [projects, setProjects] = useState(fallbackProfile.projects);
   const [status, setStatus] = useState("idle");
+  const [uploadingIndex, setUploadingIndex] = useState(null);
 
   useEffect(() => {
     async function loadAdminData() {
@@ -64,9 +65,12 @@ export default function AdminPage() {
     setStatus("saving");
     try {
       await saveProfile(profile);
+      const savedProjects = [];
       for (const [index, project] of projects.entries()) {
-        await saveProject({ ...project, rank: index + 1 });
+        const id = await saveProject({ ...project, rank: index + 1 });
+        savedProjects.push({ ...project, id, rank: index + 1 });
       }
+      setProjects(savedProjects);
       setStatus("saved");
     } catch (error) {
       console.error(error);
@@ -200,68 +204,180 @@ export default function AdminPage() {
 
         <section className="rounded-md border border-ink/10 bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-xl font-black">Projects</h2>
+            <div>
+              <h2 className="text-xl font-black">Projects</h2>
+              <p className="mt-1 text-sm font-medium text-ink/65">
+                Manage project content, screenshots, visibility and display order.
+              </p>
+            </div>
             <button
               type="button"
               onClick={() =>
-                setProjects([
-                  ...projects,
-                  { title: "New Project", category: "Web", description: "", stack: ["Next.js"], github: "", live: "" }
+                setProjects((current) => [
+                  ...current,
+                  {
+                    id: "",
+                    title: "New Project",
+                    category: "Web Project",
+                    description: "",
+                    stack: [],
+                    github: "",
+                    live: "",
+                    image: "",
+                    imageAlt: "",
+                    caseStudy: "",
+                    featured: false,
+                    status: "draft"
+                  }
                 ])
               }
-              className="focus-ring inline-flex items-center gap-2 rounded-md border border-ink/10 px-4 py-2 text-sm font-bold"
+              className="focus-ring inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-bold text-white hover:bg-moss"
             >
               <Plus size={17} />
               Add project
             </button>
           </div>
+
           <div className="mt-5 grid gap-5">
             {projects.map((project, index) => (
-              <div key={`${project.title}-${index}`} className="rounded-md border border-ink/10 bg-paper p-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <TextInput
-                    label="Title"
-                    value={project.title}
-                    onChange={(title) => updateProject(index, { ...project, title })}
-                  />
-                  <TextInput
-                    label="Category"
-                    value={project.category}
-                    onChange={(category) => updateProject(index, { ...project, category })}
-                  />
-                  <TextInput
-                    label="GitHub"
-                    value={project.github}
-                    onChange={(github) => updateProject(index, { ...project, github })}
-                  />
-                  <TextInput
-                    label="Live URL"
-                    value={project.live}
-                    onChange={(live) => updateProject(index, { ...project, live })}
-                  />
+              <article key={project.id || `new-project-${index}`} className="rounded-lg border border-ink/15 bg-paper p-4 sm:p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-ink/55">
+                      Project {index + 1}
+                    </span>
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${project.status === "published" ? "bg-moss/15 text-moss" : "bg-copper/15 text-copper"}`}>
+                      {project.status === "published" ? "Published" : "Draft"}
+                    </span>
+                    {project.featured ? <span className="rounded-full bg-copper/15 px-2.5 py-1 text-xs font-bold text-copper">Featured</span> : null}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const confirmed = window.confirm(`Delete "${project.title}"? This cannot be undone.`);
+                      if (!confirmed) return;
+                      try {
+                        if (project.id) await deleteProject(project.id);
+                        setProjects((current) => current.filter((_, currentIndex) => currentIndex !== index));
+                        setStatus("project-deleted");
+                      } catch (error) {
+                        console.error(error);
+                        setStatus("project-delete-error");
+                      }
+                    }}
+                    className="focus-ring inline-flex items-center gap-2 rounded-md border border-red-300 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50"
+                  >
+                    <Trash2 size={15} /> Delete
+                  </button>
                 </div>
-                <label className="mt-4 grid gap-2 text-sm font-bold">
-                  Description
+
+                {project.image ? (
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    <img src={project.image} alt={project.imageAlt || `${project.title} preview`} className="h-24 w-40 rounded-md border border-ink/10 bg-white object-cover object-top" />
+                    <a href={project.image} target="_blank" rel="noreferrer" className="text-sm font-bold text-copper underline underline-offset-4">Open current image</a>
+                  </div>
+                ) : null}
+
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  <TextInput label="Project title" value={project.title} onChange={(title) => updateProject(index, { ...project, title })} />
+                  <TextInput label="Category" value={project.category} onChange={(category) => updateProject(index, { ...project, category })} />
+                  <TextInput label="GitHub URL" value={project.github} onChange={(github) => updateProject(index, { ...project, github })} />
+                  <TextInput label="Live website URL" value={project.live} onChange={(live) => updateProject(index, { ...project, live })} />
+                  <TextInput label="Case study path (optional)" value={project.caseStudy} onChange={(caseStudy) => updateProject(index, { ...project, caseStudy })} />
+                  <TextInput label="Image URL" value={project.image} onChange={(image) => updateProject(index, { ...project, image })} />
+                  <TextInput label="Image alt text" value={project.imageAlt} onChange={(imageAlt) => updateProject(index, { ...project, imageAlt })} />
+                  <TextInput label="Technologies (comma separated)" value={(project.stack || []).join(", ")} onChange={(stack) => updateProject(index, { ...project, stack: stack.split(",").map((item) => item.trim()).filter(Boolean) })} />
+                </div>
+
+                <label className="mt-4 grid gap-2 text-sm font-bold text-ink">
+                  Project description
                   <textarea
                     rows={4}
-                    value={project.description}
+                    value={project.description || ""}
                     onChange={(event) => updateProject(index, { ...project, description: event.target.value })}
-                    className="focus-ring rounded-md border border-ink/10 p-3"
+                    className="focus-ring min-h-28 rounded-md border border-ink/20 bg-white p-3 text-sm font-medium text-ink"
                   />
                 </label>
-                <TextInput
-                  label="Stack, comma separated"
-                  value={(project.stack || []).join(", ")}
-                  onChange={(stack) => updateProject(index, { ...project, stack: stack.split(",").map((item) => item.trim()).filter(Boolean) })}
-                  className="mt-4"
-                />
-              </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-sm font-bold text-ink">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(project.featured)}
+                      onChange={(event) => updateProject(index, { ...project, featured: event.target.checked })}
+                      className="h-4 w-4 accent-[#a94f31]"
+                    />
+                    Feature on homepage
+                  </label>
+                  <label className="grid gap-1 text-sm font-bold text-ink">
+                    Visibility
+                    <select
+                      value={project.status || "published"}
+                      onChange={(event) => updateProject(index, { ...project, status: event.target.value })}
+                      className="focus-ring min-h-10 rounded-md border border-ink/20 bg-white px-3 text-sm text-ink"
+                    >
+                      <option value="draft">Draft — hidden publicly</option>
+                      <option value="published">Published — visible publicly</option>
+                    </select>
+                  </label>
+                  <label className="grid gap-1 text-sm font-bold text-ink">
+                    Display order
+                    <input
+                      type="number"
+                      min="1"
+                      value={project.rank ?? index + 1}
+                      onChange={(event) => updateProject(index, { ...project, rank: Number(event.target.value) })}
+                      className="focus-ring min-h-10 w-24 rounded-md border border-ink/20 bg-white px-3 text-sm text-ink"
+                    />
+                  </label>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink/10 pt-4">
+                  <label className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-md border border-ink/20 bg-white px-3 py-2 text-sm font-bold text-ink hover:border-copper">
+                    <ImagePlus size={16} />
+                    {uploadingIndex === index ? "Uploading image..." : "Upload screenshot"}
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      className="sr-only"
+                      disabled={uploadingIndex !== null}
+                      onChange={async (event) => {
+                        const file = event.target.files?.[0];
+                        event.target.value = "";
+                        if (!file) return;
+                        setUploadingIndex(index);
+                        try {
+                          const image = await uploadProjectImage(file, project.id || `new-project-${index}`);
+                          updateProject(index, { ...project, image });
+                          setStatus("image-uploaded");
+                        } catch (error) {
+                          console.error(error);
+                          window.alert(error.message || "Image upload failed. Check Firebase Storage configuration and rules.");
+                        } finally {
+                          setUploadingIndex(null);
+                        }
+                      }}
+                    />
+                  </label>
+                  <span className="text-xs font-medium text-ink/60">PNG, JPG, WEBP or GIF · maximum 5 MB</span>
+                </div>
+              </article>
             ))}
           </div>
+
           {status === "loading" ? <p className="mt-4 text-sm font-bold text-moss">Loading Firestore data...</p> : null}
           {status === "load-error" ? <p className="mt-4 text-sm font-bold text-copper">Could not load Firestore data.</p> : null}
-          {status === "saved" ? <p className="mt-4 text-sm font-bold text-moss">Saved successfully.</p> : null}
-          {status === "save-error" ? <p className="mt-4 text-sm font-bold text-copper">Save failed. Check Firestore rules.</p> : null}
+          {status === "saved" ? <p className="mt-4 text-sm font-bold text-moss">Profile and project changes saved successfully.</p> : null}
+          {status === "save-error" ? <p className="mt-4 text-sm font-bold text-copper">Save failed. Check Firestore rules and your connection.</p> : null}
+          {status === "project-deleted" ? <p className="mt-4 text-sm font-bold text-moss">Project deleted.</p> : null}
+          {status === "project-delete-error" ? <p className="mt-4 text-sm font-bold text-copper">Could not delete project. Check Firestore rules.</p> : null}
+          {status === "image-uploaded" ? <p className="mt-4 text-sm font-bold text-moss">Image uploaded. Save your changes to publish the image URL.</p> : null}
+          <div className="mt-6 flex justify-end">
+            <button type="submit" disabled={status === "saving" || uploadingIndex !== null} className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 py-2 text-sm font-bold text-white hover:bg-moss disabled:cursor-not-allowed disabled:opacity-50">
+              <Save size={16} />
+              {status === "saving" ? "Saving changes..." : "Save profile and projects"}
+            </button>
+          </div>
         </section>
       </form>
 
@@ -272,7 +388,7 @@ export default function AdminPage() {
   );
 
   function updateProject(index, nextProject) {
-    setProjects(projects.map((project, currentIndex) => (currentIndex === index ? nextProject : project)));
+    setProjects((current) => current.map((project, currentIndex) => (currentIndex === index ? nextProject : project)));
   }
 }
 
