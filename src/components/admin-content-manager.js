@@ -80,6 +80,11 @@ export default function AdminContentManager() {
         </div>
       </div>
 
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-md bg-paper p-4"><p className="text-xs font-bold uppercase tracking-wide text-ink/55">Articles</p><p className="mt-1 text-2xl font-black">{posts.length}</p><p className="text-xs text-ink/60">{posts.filter((item) => item.status === "published").length} published</p></div>
+        <div className="rounded-md bg-paper p-4"><p className="text-xs font-bold uppercase tracking-wide text-ink/55">Enquiries</p><p className="mt-1 text-2xl font-black">{leads.length}</p><p className="text-xs text-ink/60">{leads.filter((item) => item.status === "new").length} new</p></div>
+        <div className="rounded-md bg-paper p-4"><p className="text-xs font-bold uppercase tracking-wide text-ink/55">SEO settings</p><p className="mt-1 text-2xl font-black">{seo.title ? "Configured" : "Not set"}</p><p className="text-xs text-ink/60">Stored CMS defaults</p></div>
+      </div>
       {notice ? <p role="status" className="mt-4 rounded-md bg-moss/10 px-3 py-2 text-sm font-semibold text-moss">{notice}</p> : null}
 
       {tab === "posts" ? (
