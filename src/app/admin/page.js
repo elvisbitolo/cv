@@ -78,7 +78,7 @@ export default function AdminPage() {
 
   if (!adminEnabled) {
     return (
-      <main className="min-h-screen bg-paper px-4 py-10">
+      <main className="admin-page min-h-screen bg-paper px-4 py-10">
         <div className="mx-auto max-w-md rounded-md border border-ink/10 bg-white p-6 shadow-soft">
           <Link href="/" className="text-sm font-black text-copper">
             Back to portfolio
@@ -101,7 +101,7 @@ export default function AdminPage() {
 
   if (!adminUser) {
     return (
-      <main className="min-h-screen bg-paper px-4 py-10">
+      <main className="admin-page min-h-screen bg-paper px-4 py-10">
         <div className="mx-auto max-w-md rounded-md border border-ink/10 bg-white p-6 shadow-soft">
           <Link href="/" className="text-sm font-black text-copper">
             Back to portfolio
@@ -150,7 +150,7 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="min-h-screen bg-paper py-8">
+    <main className="admin-page min-h-screen bg-paper py-8">
       <form onSubmit={handleProfileSave} className="section-shell grid gap-6">
         <div className="flex flex-col gap-4 rounded-md border border-ink/10 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
