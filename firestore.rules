@@ -39,9 +39,11 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // SEO configuration is private to the administrator.
+    // SEO values are public page metadata; only the admin may change them.
+    // Do not store secrets or private settings in this document.
     match /settings/{settingId} {
-      allow read, write: if isAdmin();
+      allow read: if settingId == 'seo' || isAdmin();
+      allow write: if isAdmin();
     }
 
     // Lead enquiries from the pricing / M-Pesa landing forms.
