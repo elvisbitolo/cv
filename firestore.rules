@@ -33,6 +33,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Blog posts: published articles are public; drafts remain admin-only.
+    match /posts/{postId} {
+      allow read: if isAdmin() || resource.data.status == 'published';
+      allow create, update, delete: if isAdmin();
+    }
+
+    // SEO configuration is private to the administrator.
+    match /settings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
     // Lead enquiries from the pricing / M-Pesa landing forms.
     // Anyone can create a lead; only the admin can read or manage them.
     match /leads/{leadId} {
