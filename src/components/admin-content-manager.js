@@ -33,7 +33,7 @@ export default function AdminContentManager() {
     event.preventDefault();
     setBusy(true);
     try {
-      const id = await savePost(post);
+      await savePost(post);
       setPost(null);
       await refresh();
       setNotice("Article saved.");
