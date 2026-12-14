@@ -177,3 +177,12 @@ export async function getPublishedPosts() {
   const snap = await getDocs(postsQuery);
   return snap.docs.map((postDoc) => ({ id: postDoc.id, ...postDoc.data() }));
 }
+
+
+export async function getPublishedPostBySlug(slug) {
+  if (!db || !slug) return null;
+  const postsQuery = query(collection(db, "posts"), where("status", "==", "published"));
+  const snap = await getDocs(postsQuery);
+  const match = snap.docs.find((postDoc) => postDoc.data().slug === slug);
+  return match ? { id: match.id, ...match.data() } : null;
+}
