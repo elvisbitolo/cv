@@ -175,7 +175,7 @@ export default function AdminContentManager() {
               <input value={seo[key] || ""} onChange={(e) => setSeo({ ...seo, [key]: e.target.value })} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/>
             </label>
           ))}
-          <p className="text-xs text-ink/60">These settings are stored centrally for the CMS. Existing page metadata remains unchanged until connected to each page's metadata implementation.</p>
+          <p className="text-xs text-ink/60">These values control the portfolio's default title, description, canonical URL and social preview. Changes are reflected in generated page metadata after the cache refreshes (up to 5 minutes). Blog articles can define their own metadata separately in a future enhancement.</p>
           <div><button disabled={busy} className="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2 text-sm font-bold text-white disabled:opacity-50"><Save size={16}/>Save SEO settings</button></div>
         </form>
       ) : null}
