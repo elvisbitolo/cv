@@ -122,6 +122,7 @@ export default function AdminPage() {
               <p className="mt-1 text-sm text-ink/62">Use a Firebase Auth email and password account.</p>
             </div>
           </div>
+          {user && !adminUser ? <p role="alert" className="mt-5 rounded-md bg-red-50 p-3 text-sm font-bold text-red-800">This account is not authorized to access the portfolio CMS. Sign in with the administrator account.</p> : null}
           <form onSubmit={handleLogin} className="mt-6 grid gap-4">
             <label className="grid gap-2 text-sm font-bold">
               Email
