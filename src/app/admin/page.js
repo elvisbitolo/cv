@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { Eye, ImagePlus, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
+import { ImagePlus, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { deleteProject, getProjects, getSiteProfile, saveProfile, saveProject, uploadProjectImage } from "@/lib/firestore-service";
 import AdminChatInbox from "@/components/admin-chat-inbox";
