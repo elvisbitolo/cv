@@ -161,3 +161,40 @@ button, input, textarea { font: inherit; }
   body { background: white; padding-bottom: 0; }
   .no-print { display: none !important; }
 }
+
+
+/* Keep the admin interface readable when the portfolio is in dark mode. */
+.admin-page {
+  --ink: 23 25 27;
+  --paper: 17 20 22;
+  --cloud: 232 229 222;
+  --surface: 255 253 249;
+  --copper: 169 79 49;
+  --moss: 82 107 88;
+  color-scheme: light;
+  color: rgb(var(--ink));
+}
+
+.admin-page input,
+.admin-page textarea,
+.admin-page select {
+  color: #17191b;
+  background-color: #fff;
+  border-color: rgba(23, 25, 27, 0.2);
+}
+
+.admin-page input:focus,
+.admin-page textarea:focus,
+.admin-page select:focus {
+  border-color: rgb(var(--copper));
+}
+
+.admin-page input::placeholder,
+.admin-page textarea::placeholder {
+  color: rgba(23, 25, 27, 0.55);
+}
+
+.admin-page button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
