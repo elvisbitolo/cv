@@ -6,6 +6,7 @@ import { ImagePlus, Plus, Save, ShieldCheck, Trash2 } from "lucide-react";
 import { auth, isFirebaseConfigured } from "@/lib/firebase";
 import { deleteProject, getProjects, getSiteProfile, saveProfile, saveProject, uploadProjectImage } from "@/lib/firestore-service";
 import AdminChatInbox from "@/components/admin-chat-inbox";
+import AdminContentManager from "@/components/admin-content-manager";
 import { profile as fallbackProfile } from "@/lib/profile-data";
 import Link from "next/link";
 
@@ -15,7 +16,7 @@ export default function AdminPage() {
     () => auth?.currentUser ?? null,
     () => null
   );
-  const adminUser = user && !user.isAnonymous ? user : null;
+  const adminUser = user && !user.isAnonymous && user.email?.toLowerCase() === "elvisbitolo11@gmail.com" ? user : null;
   const [login, setLogin] = useState({ email: "", password: "" });
   const [profile, setProfile] = useState(fallbackProfile);
   const [projects, setProjects] = useState(fallbackProfile.projects);
@@ -148,7 +149,7 @@ export default function AdminPage() {
             {!isFirebaseConfigured ? (
               <p className="text-sm font-bold text-copper">Firebase environment variables are missing.</p>
             ) : null}
-            {status === "login-error" ? <p className="text-sm font-bold text-copper">Could not sign in. Check your Firebase Auth user.</p> : null}
+            {status === "login-error" ? <p className="text-sm font-bold text-copper">Could not sign in. Check your Firebase Auth credentials.</p> : null}
           </form>
         </div>
       </main>
@@ -164,7 +165,7 @@ export default function AdminPage() {
               Back to portfolio
             </Link>
             <h1 className="mt-2 text-3xl font-black">Portfolio Admin</h1>
-            <p className="mt-1 text-sm text-ink/62">Edit profile details and seed Firestore projects.</p>
+            <p className="mt-1 text-sm text-ink/62">Manage your public profile, projects, articles, enquiries and SEO settings.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
