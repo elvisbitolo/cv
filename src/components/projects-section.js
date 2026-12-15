@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
 import Reveal from "./reveal";
 
-export function ProjectsSection({ projects }) {
+export function ProjectsSection({ projects = [] }) {
+  const visibleProjects = Array.isArray(projects) ? projects.filter((project) => project && project.title) : [];
   return (
     <section id="projects" className="border-b border-ink/10 bg-surface py-20 sm:py-24">
       <div className="section-shell">
@@ -16,9 +17,9 @@ export function ProjectsSection({ projects }) {
         </Reveal>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <Reveal
-              key={project.title}
+              key={project.id || project.title}
               className={project.featured ? "md:col-span-2" : ""}
               delay={index * 100}
             >
@@ -27,34 +28,13 @@ export function ProjectsSection({ projects }) {
               >
                 {project.featured ? (
                   <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-                    <div className="relative min-h-[19rem] overflow-hidden bg-[#211923] sm:min-h-[22rem] md:min-h-[26rem] lg:min-h-full">
-                      {project.image ? (
-                        <Image
-                          src={project.image}
-                          alt={project.imageAlt || `${project.title} screenshot`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 45vw"
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
-                        />
-                      ) : null}
-                    </div>
+                    <ProjectPreview project={project} featured />
 
                     <ProjectDetails project={project} featured />
                   </div>
                 ) : (
                   <div className="flex h-full flex-col">
-                    {project.image ? (
-                      <div className="relative aspect-[16/9] overflow-hidden bg-cloud">
-                        <Image
-                          src={project.image}
-                          alt={project.imageAlt || `${project.title} screenshot`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-transparent opacity-70" aria-hidden="true" />
-                      </div>
-                    ) : null}
+                    <ProjectPreview project={project} />
                     <ProjectDetails project={project} />
                   </div>
                 )}
@@ -72,6 +52,33 @@ export function ProjectsSection({ projects }) {
   );
 }
 
+function ProjectPreview({ project, featured = false }) {
+  const frameClass = featured
+    ? "relative min-h-[19rem] overflow-hidden bg-gradient-to-br from-[#211923] via-[#302b2b] to-[#80513b] sm:min-h-[22rem] md:min-h-[26rem] lg:min-h-full"
+    : "relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-[#211923] via-[#302b2b] to-[#80513b]";
+
+  return (
+    <div className={frameClass}>
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt || `${project.title} screenshot`}
+          fill
+          sizes={featured ? "(max-width: 1024px) 100vw, 45vw" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 640px"}
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.05]"
+        />
+      ) : (
+        <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
+          <span className="text-[10px] font-black uppercase tracking-[0.22em] text-white/60">Project preview</span>
+          <span className="mt-2 max-w-lg text-2xl font-black tracking-tight text-white/90 sm:text-3xl">{project.title}</span>
+          <span className="mt-2 text-xs font-semibold text-white/60">{(Array.isArray(project.stack) ? project.stack : []).slice(0, 4).join(" · ")}</span>
+        </div>
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent opacity-70" aria-hidden="true" />
+    </div>
+  );
+}
+
 function ProjectDetails({ project, featured = false }) {
   return (
     <div className={featured ? "p-7 sm:p-9" : "flex flex-1 flex-col p-6 sm:p-7"}>
@@ -86,7 +93,7 @@ function ProjectDetails({ project, featured = false }) {
       </div>
       <p className={`mt-4 leading-7 text-ink/68 ${featured ? "max-w-2xl text-sm sm:text-base" : "text-sm"}`}>{project.description}</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        {project.stack.map((skill) => (
+        {(Array.isArray(project.stack) ? project.stack : []).map((skill) => (
           <span key={skill} className="rounded-full border border-ink/10 bg-surface px-3 py-1 text-[11px] font-bold text-ink/70">{skill}</span>
         ))}
       </div>
