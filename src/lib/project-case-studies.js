@@ -78,7 +78,29 @@ export const projectCaseStudies = [
     live: "https://githogoro.vercel.app",
     image: "/images/projects/githogoro-connect.webp",
     imageAlt: "Githogoro Connect community dashboard showing its navigation, community statistics and quick services"
-  }
+  },
+
+  {
+    slug: "sudimakaveli-official-artist-website",
+    title: "SuDiMaKaVeLi Official Artist Website",
+    category: "Music & entertainment · Client website",
+    metaTitle: "SuDiMaKaVeLi Official Artist Website | Project by Elvis Bitolo",
+    metaDescription: "An official artist website for Nairobi-based Gospel and Hip-Hop artist SuDiMaKaVeLi, featuring the artist profile, music catalogue, latest release, embedded YouTube video and social channels.",
+    summary: "A responsive artist hub that brings SuDiMaKaVeLi's music, story and social presence together in one central destination for listeners and fans.",
+    challenge: "The artist needed a dedicated online destination where listeners could discover his music, understand his artistic identity and move easily between releases, videos and social channels.",
+    approach: "I developed a dark, music-led interface with a warm gold visual identity. The landing page introduces the artist, highlights the latest single and provides clear paths to the music and about sections. The layout is designed mobile-first so the catalogue and listening links remain accessible across screen sizes.",
+    deliverables: [
+      "Artist introduction and biography section",
+      "Music catalogue presenting eight releases",
+      "Featured latest release with embedded YouTube video",
+      "Direct social channel access and listening calls to action",
+      "Responsive, mobile-first layout and SEO-oriented page structure"
+    ],
+    stack: ["Next.js", "React", "JavaScript", "SEO", "Vercel"],
+    live: "https://sudi-makaveli.vercel.app/",
+    image: "/images/projects/sudimakaveli-artist-website.webp",
+    imageAlt: "SuDiMaKaVeLi official artist website homepage screenshot"
+  },
 ];
 
 export function getProjectCaseStudy(slug) {

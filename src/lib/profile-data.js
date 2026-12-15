@@ -249,6 +249,19 @@
       imageAlt: "Christa's Speakeasy member dashboard",
       featured: true
     },
+
+    {
+      title: "SuDiMaKaVeLi Official Artist Website",
+      category: "Client Web Project · Music & Entertainment",
+      description: "Official digital home for SuDiMaKaVeLi, a Nairobi-based Gospel and Hip-Hop artist. The website brings together the artist profile, music catalogue, latest release, embedded YouTube video and social channels in a responsive, mobile-first experience.",
+      stack: ["Next.js", "React", "JavaScript", "SEO", "Vercel"],
+      github: "",
+      live: "https://sudi-makaveli.vercel.app/",
+      caseStudy: "/projects/sudimakaveli-official-artist-website",
+      image: "/images/projects/sudimakaveli-artist-website.webp",
+      imageAlt: "Screenshot of the SuDiMaKaVeLi official artist website showing the artist introduction and latest single",
+      alwaysInclude: true
+    },
     {
       title: "Better Tomorrow School Website",
       category: "Client Web Project",
