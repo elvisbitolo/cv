@@ -99,7 +99,17 @@ export async function getProjects(fallbackProjects = []) {
       index,
       existing || {}
     );
-    if (merged) byKey.set(key, merged);
+    if (!merged) continue;
+
+    const hasMeaningfulContent =
+      (merged.description && merged.description !== "Project details are being updated.") ||
+      merged.live ||
+      merged.github ||
+      merged.image ||
+      merged.caseStudy;
+    if (!existing && !hasMeaningfulContent) continue;
+
+    byKey.set(key, merged);
   }
 
   return [...byKey.values()].sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999));
