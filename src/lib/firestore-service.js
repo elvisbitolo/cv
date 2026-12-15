@@ -22,24 +22,87 @@ export async function getSiteProfile(fallbackProfile) {
   return snap.exists() ? { ...fallbackProfile, ...snap.data() } : fallbackProfile;
 }
 
-function normalizeProjects(projects) {
-  return projects.map((project, index) => ({
-    ...project,
-    status: project.status || "published",
-    rank: project.rank ?? index + 1,
-    stack: Array.isArray(project.stack) ? project.stack : []
-  }));
+function projectKey(value) {
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }
 
-export async function getProjects(fallbackProjects) {
-  if (!db) return normalizeProjects(fallbackProjects);
+function normalizeStack(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item || "").trim()).filter(Boolean);
+  }
+  if (typeof value === "string") {
+    return value.split(/[,;|]/).map((item) => item.trim()).filter(Boolean);
+  }
+  return [];
+}
+
+function normalizeProject(project, index, fallback = {}) {
+  const source = project && typeof project === "object" ? project : {};
+  const title = String(source.title || source.name || source.projectName || fallback.title || "").trim();
+  if (!title) return null;
+
+  const stack = normalizeStack(source.stack ?? source.technologies ?? source.techStack ?? source.tech);
+  return {
+    ...fallback,
+    ...source,
+    id: source.id || fallback.id || projectKey(title) || \`project-\${index + 1}\`,
+    title,
+    category: String(source.category || source.type || fallback.category || "Project").trim(),
+    description: String(source.description || source.summary || source.shortDescription || fallback.description || "Project details are being updated.").trim(),
+    stack: stack.length ? stack : normalizeStack(fallback.stack),
+    image: typeof source.image === "string" && source.image.trim() ? source.image.trim() : fallback.image || "",
+    imageAlt: source.imageAlt || fallback.imageAlt || \`\${title} project preview\`,
+    status: source.status || fallback.status || "published",
+    rank: Number.isFinite(Number(source.rank)) ? Number(source.rank) : (fallback.rank ?? index + 1),
+    featured: source.featured === true || (source.featured == null && fallback.featured === true),
+    live: source.live ?? source.liveUrl ?? fallback.live ?? "",
+    github: source.github ?? source.githubUrl ?? fallback.github ?? "",
+    caseStudy: source.caseStudy ?? fallback.caseStudy ?? ""
+  };
+}
+
+function normalizeProjects(projects) {
+  return (Array.isArray(projects) ? projects : [])
+    .map((project, index) => normalizeProject(project, index))
+    .filter(Boolean);
+}
+
+export async function getProjects(fallbackProjects = []) {
+  const fallback = normalizeProjects(fallbackProjects);
+  if (!db) return fallback;
+
   const snap = await getDocs(collection(db, "projects"));
-  if (snap.empty) return normalizeProjects(fallbackProjects);
-  return normalizeProjects(
-    snap.docs
-      .map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() }))
-      .sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999))
-  );
+  if (snap.empty) return fallback;
+
+  // Merge partial/legacy Firestore documents into the curated catalogue.
+  // A malformed document without a project title is ignored instead of
+  // replacing all valid local projects with an empty card.
+  const byKey = new Map(fallback.map((project) => [projectKey(project.title), project]));
+  const remoteProjects = snap.docs
+    .map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() }))
+    .sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999));
+
+  for (const [index, remote] of remoteProjects.entries()) {
+    const title = remote.title || remote.name || remote.projectName;
+    const key = projectKey(title);
+    if (!key) continue;
+
+    const existing = byKey.get(key);
+    const merged = normalizeProject(
+      { ...(existing || {}), ...remote, id: remote.id || existing?.id },
+      index,
+      existing || {}
+    );
+    if (merged) byKey.set(key, merged);
+  }
+
+  return [...byKey.values()].sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999));
 }
 
 export async function saveProfile(profile) {
@@ -49,6 +112,7 @@ export async function saveProfile(profile) {
 
 export async function saveProject(project) {
   if (!db) throw new Error("Firebase is not configured.");
+  if (!project.title?.trim()) throw new Error("Project title is required.");
   const generatedId = project.title
     .trim()
     .toLowerCase()
@@ -56,7 +120,6 @@ export async function saveProject(project) {
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-  if (!project.title?.trim()) throw new Error("Project title is required.");
   const id = project.id || `${generatedId || "project"}-${crypto.randomUUID().slice(0, 8)}`;
   await setDoc(
     doc(db, "projects", id),
