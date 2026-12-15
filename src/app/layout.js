@@ -167,143 +167,60 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Person",
-
               "@id": `${SITE_URL}/#person`,
-
-              "name": "Elvis Bitolo Khanyanga",
-
-              /*
-               * Shorter name used publicly (header, GitHub, LinkedIn).
-               * Helps Google connect "Elvis Bitolo" to this person.
-               */
-              "alternateName": ["Elvis Bitolo"],
-
-              "url": SITE_URL,
-
-              "jobTitle":
-                "Software Developer and Freelance Web Developer",
-
-              "description":
-                "Software and web developer based in Nairobi, Kenya, building business websites and full-stack web applications with JavaScript, React, Next.js, Firebase and PostgreSQL.",
-
-              "email": "mailto:elvisbitolo11@gmail.com",
-
-              "telephone": "+254717162026",
-
-              "image": `${SITE_URL}/images/elvis.jpg`,
-
-              "nationality": {
-                "@type": "Country",
-                "name": "Kenya"
-              },
-
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Nairobi",
-                "addressCountry": "KE"
-              },
-
-              /*
-               * Profiles that identify Elvis Bitolo Khanyanga.
-               */
-              "sameAs": [
-                "https://www.wikidata.org/wiki/Q140911671",
-                "https://github.com/elvisbitolo",
-                "https://www.linkedin.com/in/elvis-bitolo/",
-                "https://medium.com/@elvisbitolo11",
-                "https://www.youtube.com/@ElvisBitolo-7",
-                "https://x.com/bitol80319"
+              name: "Elvis Bitolo Khanyanga",
+              alternateName: ["Elvis Bitolo"],
+              url: SITE_URL,
+              jobTitle: "Software Developer and Freelance Web Developer",
+              description: "Software and web developer based in Nairobi, Kenya, building business websites and full-stack web applications with JavaScript, React, Next.js, Firebase and PostgreSQL.",
+              email: "mailto:elvisbitolo11@gmail.com",
+              telephone: "+254717162026",
+              image: `${SITE_URL}/images/elvis.jpg`,
+              nationality: { "@type": "Country", name: "Kenya" },
+              address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
+              sameAs: ["https://www.wikidata.org/wiki/Q140911671","https://github.com/elvisbitolo","https://www.linkedin.com/in/elvis-bitolo/","https://medium.com/@elvisbitolo11","https://www.youtube.com/@ElvisBitolo-7","https://x.com/bitol80319"],
+              subjectOf: { "@type": "CreativeWork", name: "Elvis Bitolo Khanyanga — Portfolio & Resume", url: "https://github.com/elvisbitolo/cv" },
+              hasOccupation: { "@type": "Occupation", name: "Web Developer" },
+              alumniOf: { "@type": "Organization", name: "Empower Hope" },
+              hasCredential: [
+                { "@type": "EducationalOccupationalCredential", credentialCategory: "certification", name: "ICT: Software Development with AI - Certificate of Completion", description: "Certificate of Completion for the Information Communication Technology (Software Development with AI) program hosted by Empower Hope.", provider: { "@type": "Organization", name: "Empower Hope" }, dateIssued: "2026" },
+                { "@type": "EducationalOccupationalCredential", credentialCategory: "certification", name: "AWS Certified Cloud Practitioner", identifier: "7ae1f1e5a6514b0cb188fc8f07a7d092", provider: { "@type": "Organization", name: "Amazon Web Services" }, validFrom: "2025-07-28", expires: "2028-07-28" }
               ],
-
-              /*
-               * GitHub CV / portfolio repository associated
-               * with Elvis Bitolo Khanyanga.
-               */
-              "subjectOf": {
-                "@type": "CreativeWork",
-                "name":
-                  "Elvis Bitolo Khanyanga — Portfolio & Resume",
-                "url": "https://github.com/elvisbitolo/cv"
-              },
-
-              "hasOccupation": {
-                "@type": "Occupation",
-                "name": "Web Developer"
-              },
-
-              "alumniOf": {
-                "@type": "Organization",
-                "name": "Empower Hope"
-              },
-
-              "hasCredential": [
-                {
-                  "@type":
-                    "EducationalOccupationalCredential",
-
-                  "credentialCategory": "certification",
-
-                  "name":
-                    "ICT: Software Development with AI - Certificate of Completion",
-
-                  "description":
-                    "Certificate of Completion for the Information Communication Technology (Software Development with AI) program hosted by Empower Hope.",
-
-                  "provider": {
-                    "@type": "Organization",
-                    "name": "Empower Hope"
-                  },
-
-                  "dateIssued": "2026"
-                },
-
-                {
-                  "@type":
-                    "EducationalOccupationalCredential",
-
-                  "credentialCategory": "certification",
-
-                  "name":
-                    "AWS Certified Cloud Practitioner",
-
-                  "provider": {
-                    "@type": "Organization",
-                    "name": "Amazon Web Services"
-                  },
-
-                  "dateIssued": "2025",
-
-                  "validUntil": "2028-07-28"
-                }
-              ],
-
-              "knowsLanguage": [
-                {
-                  "@type": "Language",
-                  "name": "English"
-                },
-
-                {
-                  "@type": "Language",
-                  "name": "Swahili"
-                }
-              ],
-
-              "knowsAbout": [
-                "Website Development",
-                "Full-Stack Web Development",
-                "JavaScript",
-                "React",
-                "Next.js",
-                "Firebase",
-                "PostgreSQL",
-                "MongoDB",
-                "Web Application Development",
-                "Website Design",
-                "M-Pesa Integration",
-                "SEO",
-                "AI-Assisted Software Development"
-              ]
+              knowsAbout: ["Software Development","Web Development","JavaScript","Next.js","React","Firebase","PostgreSQL","M-Pesa Integration","Web Application Development","UI/UX Design","Cloud Computing"]
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "@id": `${SITE_URL}/#website`,
+              url: SITE_URL,
+              name: "Elvis Bitolo Khanyanga",
+              description: "Portfolio and service website for Elvis Bitolo Khanyanga, a software and web developer in Nairobi, Kenya.",
+              publisher: { "@id": `${SITE_URL}/#person` },
+              inLanguage: "en-KE"
+            })
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              "@id": `${SITE_URL}/#service`,
+              name: "Elvis Bitolo Khanyanga - Web Development Services",
+              url: SITE_URL,
+              image: `${SITE_URL}/images/elvis.jpg`,
+              description: "Freelance web development services in Nairobi, Kenya: business websites, Next.js/React web apps, M-Pesa integration, SEO, and ongoing support.",
+              provider: { "@id": `${SITE_URL}/#person` },
+              areaServed: [{ "@type": "City", name: "Nairobi" }, { "@type": "Country", name: "Kenya" }, "Worldwide (remote)"],
+              availableLanguage: ["English", "Swahili"],
+              serviceType: ["Web development","Next.js development","React development","M-Pesa integration","Website maintenance"],
+              contactPoint: { "@type": "ContactPoint", telephone: "+254717162026", email: "elvisbitolo11@gmail.com", contactType: "sales", availableLanguage: ["English","Swahili"] }
             })
           }}
         />

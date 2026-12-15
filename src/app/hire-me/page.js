@@ -112,6 +112,39 @@ export default function HireMePage() {
           <p className="mx-auto mt-4 max-w-xl leading-7 text-ink/68">If you're hiring for a software development role or need help delivering a web project, I'd be glad to discuss the requirements.</p>
           <a href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's discuss an opportunity")}`} className="focus-ring mt-7 inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-5 py-3 text-sm font-bold text-white dark:bg-white dark:text-ink">Email Elvis <ArrowUpRight size={17} /></a>
         </section>
+
+        <section className="border-t border-ink/10 bg-surface py-16 sm:py-20">
+          <div className="section-shell max-w-3xl">
+            <p className="text-xs font-black uppercase tracking-[0.2em] text-copper">Common questions</p>
+            <h2 className="mt-3 text-3xl font-black">Hiring Elvis Bitolo</h2>
+            <div className="mt-8 grid gap-4">
+              {[
+                { q: "Who is Elvis Bitolo?", a: "Elvis Bitolo Khanyanga is a software and web developer based in Nairobi, Kenya, building business websites and full-stack web applications with JavaScript, React, Next.js, Firebase, and PostgreSQL." },
+                { q: "What kind of work does Elvis do?", a: "He builds client websites, full-stack web apps, M-Pesa payment integrations, and SEO-ready digital products for businesses, schools, NGOs, and campaigns." },
+                { q: "Is Elvis available for freelance or remote work?", a: "Yes. He works with clients in Nairobi, across Kenya, and remotely worldwide. Contact: elvisbitolo11@gmail.com or +254717162026." }
+              ].map((item) => (
+                <article key={item.q} className="rounded-lg border border-ink/10 bg-paper p-5">
+                  <h3 className="font-black">{item.q}</h3>
+                  <p className="mt-2 text-sm leading-7 text-ink/68">{item.a}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                { "@type": "Question", name: "Who is Elvis Bitolo?", acceptedAnswer: { "@type": "Answer", text: "Elvis Bitolo Khanyanga is a software and web developer based in Nairobi, Kenya, building business websites and full-stack web applications with JavaScript, React, Next.js, Firebase, and PostgreSQL." } },
+                { "@type": "Question", name: "What kind of work does Elvis do?", acceptedAnswer: { "@type": "Answer", text: "He builds client websites, full-stack web apps, M-Pesa payment integrations, and SEO-ready digital products for businesses, schools, NGOs, and campaigns." } },
+                { "@type": "Question", name: "Is Elvis available for freelance or remote work?", acceptedAnswer: { "@type": "Answer", text: "Yes. He works with clients in Nairobi, across Kenya, and remotely worldwide. Contact: elvisbitolo11@gmail.com or +254717162026." } }
+              ]
+            })
+          }}
+        />
       </main>
       <SiteFooter />
     </>

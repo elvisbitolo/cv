@@ -11,6 +11,7 @@ export default function robots() {
         disallow: "/admin"
       }
     ],
-    sitemap: `${siteUrl}/sitemap.xml`
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl
   };
 }

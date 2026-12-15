@@ -1,0 +1,43 @@
+# Elvis Bitolo Khanyanga
+
+> Software and web developer in Nairobi, Kenya building business websites and full-stack web applications.
+
+## Who
+- Name: Elvis Bitolo Khanyanga (also known as Elvis Bitolo)
+- Role: Software Developer / Freelance Web Developer (Full Stack, JavaScript/React/Next.js)
+- Location: Nairobi, Kenya (works remotely worldwide)
+- Website: https://elvisbitolo.com
+- Email: elvisbitolo11@gmail.com
+- Phone/WhatsApp: +254717162026
+- GitHub: https://github.com/elvisbitolo
+- LinkedIn: https://www.linkedin.com/in/elvis-bitolo/
+
+## Services
+- Business, school, NGO and campaign websites (Next.js/React)
+- Full-stack web applications (auth, dashboards, APIs, databases)
+- M-Pesa Daraja integration (STK Push) for payments and donations
+- SEO, Google Search Console and Google Business Profile setup
+- Website maintenance and support
+
+## Tech stack
+JavaScript, React, Next.js, Node.js, Firebase/Firestore, PostgreSQL, Prisma, Tailwind CSS, Vercel, Linux, Git.
+
+## Key pages
+- Home/portfolio: https://elvisbitolo.com/
+- Services: https://elvisbitolo.com/services
+- Pricing: https://elvisbitolo.com/pricing
+- Hire/profile: https://elvisbitolo.com/hire-me
+- Projects: https://elvisbitolo.com/projects
+- M-Pesa integration: https://elvisbitolo.com/services/mpesa-integration-kenya
+- Contact: https://elvisbitolo.com/#contact
+
+## Selected projects
+- Christa's Speakeasy (membership community web app): https://christasspeakeasy.com
+- Better Tomorrow School Website: https://better-tomorrow-school.netlify.app
+- Brilliant Angels Academy Website: https://brilliant-angel-cbo.vercel.app
+- Austine Omondi Campaign Website: https://austine-omondi.vercel.app
+- Githogoro Community App: https://githogoro.vercel.app
+
+## Credentials
+- ICT: Software Development with AI - Certificate of Completion (Empower Hope, 2026)
+- AWS Certified Cloud Practitioner (Amazon Web Services, 2025-2028)
