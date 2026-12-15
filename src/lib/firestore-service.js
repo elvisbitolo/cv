@@ -35,19 +35,11 @@ export async function getProjects(fallbackProjects) {
   if (!db) return normalizeProjects(fallbackProjects);
   const snap = await getDocs(collection(db, "projects"));
   if (snap.empty) return normalizeProjects(fallbackProjects);
-  const remoteProjects = normalizeProjects(
+  return normalizeProjects(
     snap.docs
       .map((projectDoc) => ({ id: projectDoc.id, ...projectDoc.data() }))
       .sort((a, b) => Number(a.rank ?? 9999) - Number(b.rank ?? 9999))
   );
-  // Keep explicitly pinned portfolio projects visible even when Firestore has
-  // its own managed project list, without duplicating a matching CMS entry.
-  const remoteTitles = new Set(remoteProjects.map((project) => project.title?.trim().toLowerCase()));
-  const pinnedFallbackProjects = normalizeProjects(fallbackProjects.filter((project) => project.alwaysInclude));
-  return [
-    ...remoteProjects,
-    ...pinnedFallbackProjects.filter((project) => !remoteTitles.has(project.title?.trim().toLowerCase()))
-  ];
 }
 
 export async function saveProfile(profile) {
