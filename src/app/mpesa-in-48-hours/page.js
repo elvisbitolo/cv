@@ -243,9 +243,9 @@ export default function MpesaFastPage() {
                       <item.icon size={20} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-black text-ink">
+                      <h2 className="text-sm font-black text-ink">
                         {item.title}
-                      </h3>
+                      </h2>
                       <p className="mt-1 text-sm leading-6 text-ink/68">
                         {item.body}
                       </p>
