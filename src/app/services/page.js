@@ -18,9 +18,9 @@ import ChatWidget from "@/components/chat-widget";
 import Reveal from "@/components/reveal";
 
 export const metadata = {
-  title: "Web Development Services in Nairobi, Kenya",
+  title: "Web Development Services in Nairobi",
   description:
-    "Professional web development services in Nairobi, Kenya: business websites, full-stack web apps, M-Pesa integration, SEO and Google Business Profile setup. Get a free quote.",
+    "Web development in Nairobi: business websites, full-stack apps, M-Pesa integration and SEO. Request a free quote.",
 
   alternates: {
     canonical: "/services"
