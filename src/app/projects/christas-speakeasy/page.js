@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowUpRight, Database, ShieldCheck, Video, Users, Workflow 
 import Reveal from "@/components/reveal";
 
 export const metadata = {
-  title: "Christa's Speakeasy — Full-Stack Case Study",
+  title: "Christa's Speakeasy Case Study",
+  alternates: { canonical: "/projects/christas-speakeasy" },
   description:
     "A membership-based online community platform built with Next.js, JavaScript, Supabase, PostgreSQL, Jitsi and Shopify."
 };
