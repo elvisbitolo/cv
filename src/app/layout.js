@@ -43,12 +43,12 @@ const baseMetadata = {
 
   title: {
     default:
-      "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
-    template: "%s | Elvis Bitolo Khanyanga"
+      "Elvis Bitolo | Web Developer in Nairobi",
+    template: "%s | Elvis Bitolo"
   },
 
   description:
-    "Nairobi-based software and web developer building business websites and full-stack web applications with JavaScript, React and Next.js. Explore client projects, technical skills and ways to work together.",
+    "Nairobi-based web developer building business websites and full-stack apps with JavaScript, React and Next.js. Available worldwide.",
 
   keywords: [
     "Elvis Bitolo",
@@ -73,7 +73,7 @@ const baseMetadata = {
       "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
 
     description:
-      "Software and web developer in Nairobi, Kenya. I build useful websites and full-stack web applications with JavaScript, React and Next.js.",
+      "Web developer in Nairobi building business websites and full-stack JavaScript applications for clients in Kenya and worldwide.",
 
     images: [
       {
@@ -92,7 +92,7 @@ const baseMetadata = {
       "Elvis Bitolo Khanyanga | Software & Web Developer in Nairobi, Kenya",
 
     description:
-      "Software and web developer in Nairobi, Kenya building useful websites and full-stack applications with JavaScript, React and Next.js.",
+      "Web developer in Nairobi building websites and full-stack apps for clients in Kenya and worldwide.",
 
     images: ["/images/og-image.jpg"]
   },

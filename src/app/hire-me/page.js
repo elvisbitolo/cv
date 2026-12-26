@@ -6,8 +6,8 @@ import { profile } from "@/lib/profile-data";
 import { SITE_URL } from "@/lib/site-url";
 
 export const metadata = {
-  title: "Hire Elvis Bitolo | Software Developer in Nairobi, Kenya",
-  description: "Meet Elvis Bitolo Khanyanga, a Nairobi-based software developer building websites and full-stack web applications with JavaScript, React, Next.js, Firebase and PostgreSQL.",
+  title: "Hire Elvis Bitolo",
+  description: "Hire Elvis Bitolo, a Nairobi-based JavaScript developer building websites and full-stack apps with React, Next.js and PostgreSQL.",
   alternates: { canonical: "/hire-me" },
   openGraph: {
     title: "Hire Elvis Bitolo | Software Developer",

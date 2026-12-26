@@ -18,9 +18,9 @@ import { SITE_URL } from "@/lib/service-pages";
 const PAGE_URL = `${SITE_URL}/mpesa-in-48-hours`;
 
 export const metadata = {
-  title: "M-Pesa Integration in 48 Hours — Kenya",
+  title: "M-Pesa Integration in Kenya",
   description:
-    "Add M-Pesa payments or donations to your existing website in 48 hours. Safaricom Daraja STK Push integration, sandbox-tested and launched live. Flat fee from KES 15,000.",
+    "Add Safaricom M-Pesa payments or donations to your website with Daraja STK Push integration. From KES 15,000.",
 
   alternates: {
     canonical: "/mpesa-in-48-hours"
@@ -243,9 +243,9 @@ export default function MpesaFastPage() {
                       <item.icon size={20} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-black text-ink">
+                      <h2 className="text-sm font-black text-ink">
                         {item.title}
-                      </h3>
+                      </h2>
                       <p className="mt-1 text-sm leading-6 text-ink/68">
                         {item.body}
                       </p>

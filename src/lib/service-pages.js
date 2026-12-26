@@ -16,9 +16,9 @@ export const servicePages = [
     eyebrow: "Freelance Web Development",
     h1: "Freelance Web Developer in Nairobi, Kenya",
     metaTitle:
-      "Freelance Web Developer in Nairobi, Kenya | Elvis Bitolo",
+      "Freelance Web Developer in Nairobi",
     metaDescription:
-      "Hire a freelance web developer in Nairobi, Kenya for business websites, web apps and M-Pesa integration. Fast delivery, clear pricing and a free first quote.",
+      "Hire a Nairobi web developer for business websites, web apps and M-Pesa integration. Clear pricing and a free quote.",
     serviceType: "Freelance web development",
     intro:
       "I am a freelance web developer based in Nairobi, Kenya, building fast, modern websites and web applications for businesses, schools, NGOs and campaigns. As a freelancer you work directly with the person writing the code — no account managers, no handovers, and no inflated agency pricing.",
@@ -84,9 +84,9 @@ export const servicePages = [
     label: "Next.js Developer",
     eyebrow: "Next.js Development",
     h1: "Next.js Developer in Nairobi, Kenya",
-    metaTitle: "Next.js Developer in Nairobi, Kenya | Elvis Bitolo",
+    metaTitle: "Next.js Developer in Nairobi",
     metaDescription:
-      "Hire a Next.js developer in Nairobi, Kenya for fast, SEO-friendly websites and web apps. React, Next.js, Firebase and Vercel deployment. Free quote.",
+      "Next.js websites and web apps built for speed, SEO and usability. React, Next.js and Vercel development. Free quote.",
     serviceType: "Next.js web development",
     intro:
       "I build websites and web applications with Next.js and React, deployed on Vercel for global speed and reliability. If you want a fast, modern site that search engines can crawl easily and users actually enjoy, Next.js is one of the best tools for the job — and I use it on every production project.",
@@ -158,9 +158,9 @@ export const servicePages = [
     label: "React Developer",
     eyebrow: "React Development",
     h1: "React Developer in Kenya",
-    metaTitle: "React Developer in Kenya | Elvis Bitolo",
+    metaTitle: "React Developer in Kenya",
     metaDescription:
-      "Hire a React developer in Kenya for interactive, high-performance web applications. React, Redux, Next.js and Tailwind CSS. Based in Nairobi, working remotely.",
+      "React development for interactive web applications. Based in Nairobi and available for remote projects worldwide.",
     serviceType: "React web development",
     intro:
       "I build interfaces with React, the JavaScript library behind many of the web apps people use every day. From single-page marketing sites to complex dashboards, I use React to create responsive, interactive experiences that stay fast as they grow.",
@@ -227,9 +227,9 @@ export const servicePages = [
     eyebrow: "Full-Stack Development",
     h1: "Full-Stack Developer in Nairobi, Kenya",
     metaTitle:
-      "Full-Stack Developer in Nairobi, Kenya | Elvis Bitolo",
+      "Full-Stack Developer in Nairobi",
     metaDescription:
-      "Hire a full-stack developer in Nairobi, Kenya for web apps with frontend, backend, databases and payments. React, Next.js, Firebase and PostgreSQL.",
+      "Full-stack JavaScript development for web apps, APIs, databases and payments using React, Next.js and PostgreSQL.",
     serviceType: "Full-stack web development",
     intro:
       "As a full-stack developer I build the whole product — the interface users see and the servers, databases and logic behind it. That means one person can take a web application from idea to live, without stitching together separate frontend and backend specialists.",
@@ -296,9 +296,9 @@ export const servicePages = [
     label: "M-Pesa Integration",
     eyebrow: "M-Pesa Integration",
     h1: "M-Pesa Integration Developer in Kenya",
-    metaTitle: "M-Pesa Integration Developer in Kenya | Elvis Bitolo",
+    metaTitle: "M-Pesa Integration in Kenya",
     metaDescription:
-      "M-Pesa integration for Kenyan websites and apps. Safaricom Daraja STK Push payments and donations, tested in sandbox and launched live. Get a free quote.",
+      "Safaricom Daraja STK Push integration for Kenyan websites and apps. Accept payments and donations through M-Pesa.",
     serviceType: "M-Pesa payment integration",
     intro:
       "If your customers pay by phone — and in Kenya, they do — your website should let them pay on their phone too. I integrate Safaricom M-Pesa through the Daraja API so businesses can collect payments and organizations can accept donations directly on their site.",
@@ -365,9 +365,9 @@ export const servicePages = [
     label: "School Website Design",
     eyebrow: "School Websites",
     h1: "School Website Design in Kenya",
-    metaTitle: "School Website Design in Kenya | Elvis Bitolo",
+    metaTitle: "School Website Design in Kenya",
     metaDescription:
-      "Professional school website design in Kenya. Multi-page sites with programs, admissions, news, gallery, WhatsApp contact and M-Pesa fee or donation payments.",
+      "School websites in Kenya with admissions, programmes, news, galleries, WhatsApp and M-Pesa payments.",
     serviceType: "School website design and development",
     intro:
       "A school website is often the first place parents look before they visit or call. I design and build clear, trustworthy school websites in Kenya that present your programs, staff and achievements — and make it easy for parents to enquire, apply or donate.",
@@ -434,9 +434,9 @@ export const servicePages = [
     label: "CBO & NGO Websites",
     eyebrow: "CBO & NGO Websites",
     h1: "CBO and NGO Website Design in Kenya",
-    metaTitle: "CBO & NGO Website Design in Kenya | Elvis Bitolo",
+    metaTitle: "CBO & NGO Website Design in Kenya",
     metaDescription:
-      "Websites for CBOs, NGOs and community organizations in Kenya. Showcase your programs and impact, collect M-Pesa donations and reach donors and volunteers online.",
+      "Websites for Kenyan CBOs and NGOs to showcase programmes, share impact, collect M-Pesa donations and reach supporters.",
     serviceType: "CBO and NGO website design",
     intro:
       "For a community-based organization or NGO, your website is how donors, partners and beneficiaries find and trust you. I build clear, credible websites for Kenyan CBOs and NGOs that explain your mission, show your impact and make it easy to donate or get involved.",
@@ -503,9 +503,9 @@ export const servicePages = [
     label: "Campaign Websites",
     eyebrow: "Campaign Websites",
     h1: "Campaign Website Development in Kenya",
-    metaTitle: "Campaign Website Development in Kenya | Elvis Bitolo",
+    metaTitle: "Campaign Website Development in Kenya",
     metaDescription:
-      "Political and community campaign websites in Kenya. Manifesto, events, countdown, volunteer sign-up and M-Pesa donations. Built to engage supporters online.",
+      "Campaign websites in Kenya with candidate profiles, manifestos, events, volunteer sign-up and M-Pesa donations.",
     serviceType: "Campaign website development",
     intro:
       "A campaign website is a campaign tool, not a brochure. I build political and community campaign websites in Kenya that present your message clearly, capture supporters and volunteers, and make it easy for people to donate and share.",

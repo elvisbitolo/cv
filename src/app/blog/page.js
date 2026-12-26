@@ -23,6 +23,23 @@ export default function BlogPage() {
         <p className="mt-12 text-xs font-black uppercase tracking-[0.2em] text-copper">Writing & insights</p>
         <h1 className="mt-3 text-4xl font-black sm:text-5xl">Technical Notes</h1>
         <p className="mt-4 max-w-2xl leading-7 text-ink/65">Development lessons, engineering notes and practical insights from building software.</p>
+        <div className="mt-6 max-w-3xl space-y-4 text-sm leading-7 text-ink/70">
+          <p>
+            These notes document practical work across JavaScript, React, Next.js,
+            backend APIs, databases, deployment and technical SEO. The focus is on
+            decisions made during real builds: how a feature is structured, why a
+            particular implementation is chosen, what problems appear during
+            development and how those problems are tested and resolved.
+          </p>
+          <p>
+            I write for developers, founders and teams who want clear explanations
+            rather than abstract theory. Topics include building accessible
+            interfaces, connecting applications to data services, improving
+            website discoverability, integrating payment workflows and maintaining
+            reliable production applications. New articles will be published here
+            as project notes and tutorials are completed.
+          </p>
+        </div>
         {loading ? <p className="mt-10 text-sm text-ink/60">Loading articles…</p> : posts.length === 0 ? <p className="mt-10 rounded-xl border border-ink/10 bg-surface p-6 text-sm text-ink/65">No published articles yet.</p> : (
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {posts.map((post) => (
