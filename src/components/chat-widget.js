@@ -115,8 +115,8 @@ export default function ChatWidget() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={profile.avatar} alt="" className="h-9 w-9 rounded-full object-cover" />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-black">Elvis Bitolo</p>
-          <p className="truncate text-xs text-ink/62">
+          <p className="truncate text-sm font-black text-[#17191b]">Elvis Bitolo</p>
+          <p className="truncate text-xs text-[#62666b]">
             {status === "ready" ? "Typically replies within a day" : "Connecting..."}
           </p>
         </div>
@@ -124,19 +124,19 @@ export default function ChatWidget() {
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close chat"
-          className="focus-ring rounded-md p-2 text-ink/62 hover:text-ink"
+          className="focus-ring rounded-md p-2 text-[#34383d] hover:text-[#111416]"
         >
           <X size={18} />
         </button>
       </div>
 
       <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-        <div className="animate-fade-in max-w-[85%] rounded-md rounded-tl-none bg-white px-3 py-2 text-sm leading-6 shadow-sm">
+        <div className="animate-fade-in max-w-[85%] rounded-md rounded-tl-none bg-white px-3 py-2 text-sm leading-6 text-[#17191b] shadow-sm">
           Hi! I&apos;m Elvis, a full-stack developer in Nairobi. Ask me about web projects,
           availability, or anything else.
         </div>
         {status === "unavailable" ? (
-          <div className="rounded-md border border-copper/30 bg-copper/10 px-3 py-2 text-sm leading-6 text-ink/75">
+          <div className="rounded-md border border-copper/30 bg-copper/10 px-3 py-2 text-sm leading-6 text-[#34383d]">
             Live chat is unavailable right now. Email{" "}
             <a className="font-bold underline" href={`mailto:${profile.email}`}>
               {profile.email}
@@ -150,13 +150,13 @@ export default function ChatWidget() {
             className={`animate-fade-in max-w-[85%] rounded-md px-3 py-2 text-sm leading-6 shadow-sm ${
               message.sender === "visitor"
                 ? "ml-auto rounded-tr-none bg-moss text-white"
-                : "rounded-tl-none bg-white"
+                 : "rounded-tl-none bg-white text-[#17191b]"
             }`}
           >
             <p className="whitespace-pre-wrap break-words">{message.text}</p>
             <p
               className={`mt-1 text-[10px] ${
-                message.sender === "visitor" ? "text-white/70" : "text-ink/50"
+                message.sender === "visitor" ? "text-white/80" : "text-[#62666b]"
               }`}
             >
               {formatTime(message.createdAt)}
@@ -166,7 +166,7 @@ export default function ChatWidget() {
         <div ref={bottomRef} />
       </div>
 
-      <form onSubmit={handleSend} className="border-t border-ink/10 bg-white px-3 py-3">
+      <form onSubmit={handleSend} className="border-t border-ink/10 bg-white px-3 py-3 text-[#17191b]">
         <div className="flex items-end gap-2">
           <textarea
             rows={1}
@@ -181,18 +181,18 @@ export default function ChatWidget() {
             }}
             placeholder="Type a message..."
             aria-label="Message"
-            className="focus-ring max-h-24 min-h-10 flex-1 resize-none rounded-md border border-ink/10 px-3 py-2 text-sm"
+            className="focus-ring max-h-24 min-h-10 flex-1 resize-none rounded-md border border-[#c7c9cc] bg-white px-3 py-2 text-sm text-[#17191b] placeholder:text-[#686d73]"
           />
           <button
             type="submit"
             disabled={!draft.trim() || sending || status !== "ready"}
             aria-label="Send message"
-            className="focus-ring rounded-md bg-ink p-2.5 text-white hover:bg-moss disabled:opacity-40"
+            className="focus-ring rounded-md bg-[#17191b] p-2.5 text-white hover:bg-[#35513c] disabled:opacity-50"
           >
             <Send size={16} />
           </button>
         </div>
-        <p className="mt-2 text-[10px] leading-4 text-ink/50">
+        <p className="mt-2 text-[10px] leading-4 text-[#62666b]">
           Don&apos;t share sensitive information. Messages are stored until I reply.
         </p>
       </form>
@@ -206,7 +206,7 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-label={open ? "Close chat" : "Chat with Elvis"}
-        className="focus-ring no-print fixed bottom-24 right-4 z-50 rounded-full bg-ink p-4 text-white shadow-soft hover:bg-moss md:bottom-6"
+        className="focus-ring no-print fixed bottom-24 right-4 z-50 rounded-full bg-[#17191b] p-4 text-white shadow-soft hover:bg-[#35513c] md:bottom-6"
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
         {!open && visitorUnread > 0 ? (
