@@ -1,8 +1,8 @@
 # Elvis Bitolo Khanyanga — Portfolio & Resume
 
 <div align="center">
-  <!-- Hero image from your portfolio -->
-  <img src="https://elvis-bitolo.vercel.app/images/elvis.jpg" alt="Elvis Bitolo" width="250" height="350" style="border-radius: 12px; object-fit: cover; margin-bottom: 20px;">
+  <!-- Hero image from your portfolio (fully responsive) -->
+  <img src="https://elvis-bitolo.vercel.app/images/elvis.jpg" alt="Elvis Bitolo" style="max-width: 100%; height: auto; border-radius: 12px; object-fit: cover; margin-bottom: 20px;">
   
   <h1 style="color: #2c3e50; font-size: 2.5rem; margin-bottom: 10px;">Elvis Bitolo Khanyanga</h1>
   <p style="color: #666; font-size: 1.2rem; margin-bottom: 30px;">Software & Web Developer · Nairobi, Kenya</p>
@@ -68,20 +68,84 @@ I build websites and web apps that make your next step easier. Specialising in f
 
 ## 📂 Featured Projects
 
-| Project | Category | Stack / Notes | Live / Repo |
-|---|---|---|---|
-| Brilliant Angels Academy | Client web project | Next.js, Firebase, M-Pesa, WhatsApp, SEO | [Visit](https://brilliant-angel-cbo.vercel.app) |
-| Austine Omondi MCA 2027 | Client web project | Next.js, React, Tailwind, M-Pesa donation | [Visit](https://austine-omondi.vercel.app) |
-| Githogoro Community App | Full-stack web app | Next.js, Firebase, chat, job board, directory | [Visit](https://githogoro.vercel.app) | 
-| AWS VPC Terraform | Cloud infrastructure | Terraform, AWS VPC, NAT gateway, networking | [Repo](https://github.com/elvisbitolo/aws-vpc-project) |
-| Developer Portfolio | Full-stack web app | Next.js, React, Firebase, dark mode, PDF resume | [Visit](https://elvis-bitolo.vercel.app) | 
-| Christa's Speakeasy | Membership platform | Next.js, JavaScript, CSS Modules, Supabase, PostgreSQL, Jitsi, Shopify, Vercel | [Live](https://christasspeakeasy.com) | [Repo](https://github.com/elvisbitolo/yarnerylounge) |
-| Better Tomorrow School Website | Client web project | Next.js, React, Tailwind, Netlify, SEO | [Visit](https://better-tomorrow-school.netlify.app) |
-| SuDiMaKaVeLI Artist Website | Music & entertainment | Next.js, React, JavaScript, SEO, Vercel | [Live](https://sudi-makaveli.vercel.app/) |
-| Samtech Media Solutions | Agency website | Next.js, React, Tailwind, SEO, Vercel | [Live](https://samtechmedia-solutions.vercel.app/) |
-| Blender 3D Study | Creative experiment | Blender, 3D Modeling, Rendering | — |
+<div style="overflow-x: auto; margin-top: 10px;">
+  <table style="min-width: 600px; width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+        <th style="padding: 12px; text-left;">Project</th>
+        <th style="padding: 12px; text-left;">Category</th>
+        <th style="padding: 12px; text-left;">Stack / Notes</th>
+        <th style="padding: 12px; text-left;">Live / Repo</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Brilliant Angels Academy</td>
+        <td style="padding: 12px;">Client web project</td>
+        <td style="padding: 12px;">Next.js, Firebase, M-Pesa, WhatsApp, SEO</td>
+        <td style="padding: 12px;"><a href="https://brilliant-angel-cbo.vercel.app" style="color: #48bb78;">Visit</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Austine Omondi MCA 2027</td>
+        <td style="padding: 12px;">Client web project</td>
+        <td style="padding: 12px;">Next.js, React, Tailwind, M-Pesa donation</td>
+        <td style="padding: 12px;"><a href="https://austine-omondi.vercel.app" style="color: #48bb78;">Visit</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Githogoro Community App</td>
+        <td style="padding: 12px;">Full-stack web app</td>
+        <td style="padding: 12px;">Next.js, Firebase, chat, job board, directory</td>
+        <td style="padding: 12px;"><a href="https://githogoro.vercel.app" style="color: #48bb78;">Visit</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">AWS VPC Terraform</td>
+        <td style="padding: 12px;">Cloud infrastructure</td>
+        <td style="padding: 12px;">Terraform, AWS VPC, NAT gateway, networking</td>
+        <td style="padding: 12px;"><a href="https://github.com/elvisbitolo/aws-vpc-project" style="color: #48bb78;">Repo</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Developer Portfolio</td>
+        <td style="padding: 12px;">Full-stack web app</td>
+        <td style="padding: 12px;">Next.js, React, Firebase, dark mode, PDF resume</td>
+        <td style="padding: 12px;"><a href="https://elvis-bitolo.vercel.app" style="color: #48bb78;">Visit</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Christa's Speakeasy</td>
+        <td style="padding: 12px;">Membership platform</td>
+        <td style="padding: 12px;">Next.js, JavaScript, CSS Modules, Supabase, PostgreSQL, Jitsi, Shopify, Vercel</td>
+        <td style="padding: 12px;"><a href="https://christasspeakeasy.com" style="color: #48bb78;">Live</a> | <a href="https://github.com/elvisbitolo/yarnerylounge" style="color: #48bb78;">Repo</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Better Tomorrow School Website</td>
+        <td style="padding: 12px;">Client web project</td>
+        <td style="padding: 12px;">Next.js, React, Tailwind, Netlify, SEO</td>
+        <td style="padding: 12px;"><a href="https://better-tomorrow-school.netlify.app" style="color: #48bb78;">Visit</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">SuDiMaKaVeLI Artist Website</td>
+        <td style="padding: 12px;">Music & entertainment</td>
+        <td style="padding: 12px;">Next.js, React, JavaScript, SEO, Vercel</td>
+        <td style="padding: 12px;"><a href="https://sudi-makaveli.vercel.app/" style="color: #48bb78;">Live</a></td>
+      </tr>
+      <tr style="border-bottom: 1px solid #eee;">
+        <td style="padding: 12px;">Samtech Media Solutions</td>
+        <td style="padding: 12px;">Agency website</td>
+        <td style="padding: 12px;">Next.js, React, Tailwind, SEO, Vercel</td>
+        <td style="padding: 12px;"><a href="https://samtechmedia-solutions.vercel.app/" style="color: #48bb78;">Live</a></td>
+      </tr>
+      <tr style="background-color: #fafafa; border-bottom: 2px solid #dee2e6;">
+        <td style="padding: 12px;">Blender 3D Study</td>
+        <td style="padding: 12px;">Creative experiment</td>
+        <td style="padding: 12px;">Blender, 3D Modeling, Rendering</td>
+        <td style="padding: 12px;">—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-> **Note:** Projects with images above are showcased with project screenshots in the portfolio. Each live link above deploys on Vercel (or Netlify/Firebase Hosting).
+<p style="font-size: 0.8rem; color: #666; margin-top: 10px;">
+  <strong>Note:</strong> Projects with images above are showcased with screenshots in your live portfolio. All live links deploy on Vercel (or Netlify/Firebase Hosting). On mobile, scroll horizontally to see the full table.
+</p>
 
 ---
 
@@ -114,7 +178,7 @@ I build websites and web apps that make your next step easier. Specialising in f
 
 ## 📫 Connect
 
-<div style="display: flex; gap: 20; margin-top: 20px;">
+<div style="display: flex; gap: 20px; margin-top: 20px;">
   <a href="https://github.com/elvisbitolo" style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #ccc; padding: 8px 12px; border-radius: 6; text-decoration: none; color: #333;">
     <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="20" alt="GitHub">
     GitHub
