@@ -11,6 +11,7 @@ import {
   MapPin
 } from "lucide-react";
 import { profile } from "@/lib/profile-data";
+import { FiverrMark } from "./fiverr-mark";
 
 const socialLinks = [
   {
@@ -52,6 +53,14 @@ const socialLinks = [
     mark: "𝕏",
     iconTile: "bg-black text-white",
     accent: "hover:border-white/50 hover:bg-white/[0.06]"
+  },
+  {
+    name: "Fiverr",
+    handle: "fullstack_elvis",
+    href: "https://www.fiverr.com/users/fullstack_elvis/",
+    customMark: true,
+    iconTile: "bg-[#1dbf73] text-white",
+    accent: "hover:border-[#1dbf73] hover:bg-[#1dbf73]/10"
   },
   {
     name: "WhatsApp",
@@ -107,7 +116,7 @@ export function SiteFooter() {
             aria-label="Social media profiles"
             className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
           >
-            {socialLinks.map(({ name, handle, href, icon: Icon, mark, iconTile, accent }) => (
+            {socialLinks.map(({ name, handle, href, icon: Icon, mark, customMark, iconTile, accent }) => (
               <a
                 key={name}
                 href={href}
@@ -117,7 +126,7 @@ export function SiteFooter() {
                 className={`group flex min-w-0 items-center gap-3 rounded-xl border border-white/20 bg-white/[0.025] px-3 py-4 text-left transition duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:px-4 ${accent}`}
               >
                 <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg text-xl font-black transition group-hover:scale-105 ${iconTile}`}>
-                  {Icon ? <Icon size={23} aria-hidden="true" /> : mark}
+                  {customMark ? <FiverrMark size={30} /> : Icon ? <Icon size={23} aria-hidden="true" /> : mark}
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-black text-white">
