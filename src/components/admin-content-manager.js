@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { deleteLead, deletePost, getLeads, getPosts, getSeoSettings, savePost, saveSeoSettings, updateLeadStatus } from "@/lib/firestore-service";
 import { FileText, Inbox, Search, Plus, Save, Trash2 } from "lucide-react";
 
-const emptyPost = { title: "", slug: "", excerpt: "", content: "", tags: [], status: "draft" };
+const emptyPost = { title: "", slug: "", excerpt: "", content: "", category: "Engineering", tags: [], author: "Elvis Bitolo", coverImage: "", coverImageAlt: "", seoTitle: "", seoDescription: "", featured: false, status: "draft" };
 
 export default function AdminContentManager() {
   const [tab, setTab] = useState("posts");
@@ -100,12 +100,23 @@ export default function AdminContentManager() {
               <label className="grid gap-1 text-sm font-bold">Excerpt
                 <textarea rows={2} value={post.excerpt || ""} onChange={(e) => setPost({ ...post, excerpt: e.target.value })} className="rounded-md border border-ink/20 bg-white p-3 text-ink"/>
               </label>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1 text-sm font-bold">Category<input value={post.category || ""} onChange={(e) => setPost({ ...post, category: e.target.value })} placeholder="JavaScript, Full-stack, Cloud..." className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/></label>
+                <label className="grid gap-1 text-sm font-bold">Author<input value={post.author || "Elvis Bitolo"} onChange={(e) => setPost({ ...post, author: e.target.value })} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/></label>
+                <label className="grid gap-1 text-sm font-bold sm:col-span-2">Cover image URL<input type="url" value={post.coverImage || ""} onChange={(e) => setPost({ ...post, coverImage: e.target.value })} placeholder="https://..." className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/></label>
+                <label className="grid gap-1 text-sm font-bold sm:col-span-2">Cover image alt text<input value={post.coverImageAlt || ""} onChange={(e) => setPost({ ...post, coverImageAlt: e.target.value })} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/></label>
+              </div>
               <label className="grid gap-1 text-sm font-bold">Article content (plain text / Markdown)
                 <textarea required rows={14} value={post.content} onChange={(e) => setPost({ ...post, content: e.target.value })} className="rounded-md border border-ink/20 bg-white p-3 font-mono text-sm text-ink"/>
               </label>
               <label className="grid gap-1 text-sm font-bold">Tags (comma separated)
                 <input value={(post.tags || []).join(", ")} onChange={(e) => setPost({ ...post, tags: e.target.value.split(",").map((tag) => tag.trim()).filter(Boolean) })} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/>
               </label>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1 text-sm font-bold">SEO title<input value={post.seoTitle || ""} onChange={(e) => setPost({ ...post, seoTitle: e.target.value })} maxLength={70} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink"/></label>
+                <label className="grid gap-1 text-sm font-bold">SEO description<textarea rows={2} value={post.seoDescription || ""} onChange={(e) => setPost({ ...post, seoDescription: e.target.value })} maxLength={160} className="rounded-md border border-ink/20 bg-white p-3 text-ink"/></label>
+              </div>
+              <label className="inline-flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={Boolean(post.featured)} onChange={(e) => setPost({ ...post, featured: e.target.checked })} className="h-4 w-4 accent-[#a94f31]"/>Feature this article in the journal</label>
               <label className="grid gap-1 text-sm font-bold">Publishing status
                 <select value={post.status || "draft"} onChange={(e) => setPost({ ...post, status: e.target.value })} className="min-h-11 rounded-md border border-ink/20 bg-white px-3 text-ink">
                   <option value="draft">Draft</option><option value="published">Published</option>
@@ -126,7 +137,7 @@ export default function AdminContentManager() {
                   <article key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink/10 p-4">
                     <div className="min-w-0">
                       <h3 className="font-bold">{item.title}</h3>
-                      <p className="mt-1 text-xs text-ink/60">/{item.slug} · {item.status || "draft"}</p>
+                      <p className="mt-1 text-xs text-ink/60">/{item.slug} · {item.category || "Engineering"} · {item.status || "draft"}{item.featured ? " · Featured" : ""}</p>
                     </div>
                     <div className="flex gap-2">
                       <button type="button" onClick={() => setPost(item)} className="rounded-md border border-ink/20 px-3 py-2 text-sm font-bold">Edit</button>
