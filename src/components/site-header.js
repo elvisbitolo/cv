@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Download, Github, Linkedin, Menu, Moon, Sun, X } from "lucide-react";
+import { FiverrMark } from "./fiverr-mark";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 const navItems = [
@@ -85,6 +86,16 @@ export function SiteHeader() {
           <Link href="https://www.linkedin.com/in/elvis-bitolo/" aria-label="LinkedIn" className="text-ink/70 hover:text-ink">
             <Linkedin size={20} />
           </Link>
+          <a
+            href="https://www.fiverr.com/users/fullstack_elvis/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hire me on Fiverr (opens in a new tab)"
+            title="Hire me on Fiverr"
+            className="focus-ring rounded-full transition hover:scale-105"
+          >
+            <FiverrMark size={27} />
+          </a>
           <Link
             href="/#resume"
             aria-label="Download CV"
@@ -135,6 +146,15 @@ export function SiteHeader() {
           >
             Get a quote
           </Link>
+          <a
+            href="https://www.fiverr.com/users/fullstack_elvis/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring mt-1 inline-flex items-center justify-center gap-2 rounded-full border border-[#1dbf73]/40 px-4 py-3 text-sm font-bold text-[#138a53] dark:text-[#5be0a0]"
+          >
+            <FiverrMark size={22} />
+            Hire me on Fiverr
+          </a>
         </div>
       ) : null}
     </header>
