@@ -71,7 +71,7 @@ export default async function BlogArticlePage({ params }) {
           <div className="mt-7 flex flex-wrap items-center gap-4 border-y border-ink/10 py-4 text-xs font-semibold text-ink/55"><span>By {post.author || "Elvis Bitolo"}</span>{date ? <span>{date}</span> : null}<span className="inline-flex items-center gap-1"><Clock3 size={14}/>{estimateReadingTime(post.content)} min read</span></div>
         </header>
         {post.coverImage ? <img src={post.coverImage} alt={post.coverImageAlt || post.title} className="mt-8 max-h-[480px] w-full rounded-xl object-cover" /> : null}
-        <div className="blog-prose mt-10 text-base leading-8 text-ink/85">{renderPlainText(post.content)}</div>
+        <div className="blog-prose mt-10 text-base leading-8 text-ink/85">{renderMarkdown(post.content)}</div>
         <footer className="mt-12 border-t border-ink/10 pt-7"><p className="text-sm font-semibold text-ink/65">Enjoyed this article? Explore more engineering notes.</p><Link href="/blog" className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-copper">Back to the engineering journal <ArrowLeft size={15}/></Link></footer>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </article>
