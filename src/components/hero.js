@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Code2, Search, Sparkles } from "lucide-react";
 import { ButtonLink } from "./button-link";
+import { FiverrMark } from "./fiverr-mark";
 
 export function Hero({ profile }) {
   return (
@@ -31,6 +32,17 @@ export function Hero({ profile }) {
             <ButtonLink href="/projects" variant="secondary">
               View work
             </ButtonLink>
+            <a
+              href="https://www.fiverr.com/users/fullstack_elvis/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1dbf73]/35 bg-[#1dbf73]/10 px-5 py-3 text-sm font-bold text-[#138a53] transition hover:-translate-y-0.5 hover:border-[#1dbf73] hover:bg-[#1dbf73]/15 dark:text-[#5be0a0]"
+              aria-label="Hire me on Fiverr (opens in a new tab)"
+            >
+              <FiverrMark size={22} />
+              Hire me on Fiverr
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
           <div className="mt-4 flex animate-fade-up flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold text-ink/60" style={{ animationDelay: "440ms" }}>
             <Link href="/pricing" className="focus-ring inline-flex items-center gap-1 rounded-md hover:text-copper">
