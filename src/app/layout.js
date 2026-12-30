@@ -279,7 +279,7 @@ export default function RootLayout({ children }) {
       <body>
         <ScrollProgress />
         {children}
-        <div className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 backdrop-blur md:hidden">
+        <div className="mobile-action-bar no-print fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-paper/95 p-3 backdrop-blur md:hidden">
           <div className="flex items-center gap-2">
             <a
               href={profile.whatsapp}
