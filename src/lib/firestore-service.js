@@ -203,7 +203,8 @@ export async function savePost(post) {
     title: post.title.trim(),
     status: post.status || "draft",
     updatedAt: serverTimestamp(),
-    ...(post.createdAt ? {} : { createdAt: serverTimestamp() })
+    ...(post.createdAt ? {} : { createdAt: serverTimestamp() }),
+    ...(post.status === "published" && !post.publishedAt ? { publishedAt: serverTimestamp() } : {})
   }, { merge: true });
   return id;
 }
