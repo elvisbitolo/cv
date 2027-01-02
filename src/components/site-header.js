@@ -61,8 +61,27 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Keep the page behind the mobile navigation still while it is open.
+  useEffect(() => {
+    if (!open) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) document.body.style.paddingRight = scrollbarWidth + "px";
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   return (
-    <header className={`no-print sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-soft" : ""}`}>
+    <header className={`no-print sticky top-0 ${open ? "z-[100]" : "z-50"} border-b border-ink/10 bg-paper/90 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-soft" : ""}`}>
       <div className={`section-shell flex items-center justify-between transition-[height] duration-300 ${scrolled ? "h-14" : "h-16"}`}>
         <Link href="/" className="focus-ring rounded-md text-sm font-black uppercase tracking-wide">
           Elvis Bitolo
@@ -119,7 +138,9 @@ export function SiteHeader() {
             <ThemeIcon dark={dark} />
           </button>
           <button
-            aria-label="Toggle menu"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation-overlay"
             className="focus-ring rounded-md border border-ink/15 p-2"
             onClick={() => setOpen((value) => !value)}
           >
@@ -128,33 +149,22 @@ export function SiteHeader() {
         </div>
       </div>
       {open ? (
-        <div className="section-shell animate-fade-up grid gap-2 pb-4 md:hidden">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-md px-2 py-3 text-sm font-semibold hover:bg-surface"
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href="/#contact"
-            onClick={() => setOpen(false)}
-            className="focus-ring mt-2 inline-flex items-center justify-center rounded-full bg-ink px-4 py-3 text-sm font-bold text-white dark:bg-copper dark:text-white"
-          >
-            Get a quote
-          </Link>
-          <a
-            href="https://www.fiverr.com/users/fullstack_elvis/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring mt-1 inline-flex items-center justify-center gap-2 rounded-full border border-[#1dbf73]/40 px-4 py-3 text-sm font-bold text-[#138a53] dark:text-[#5be0a0]"
-          >
-            <FiverrMark size={22} />
-            Hire me on Fiverr
-          </a>
+        <div id="mobile-navigation-overlay" className="fixed inset-0 z-[110] flex min-h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-paper text-ink" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+          <div className="section-shell flex h-16 shrink-0 items-center justify-between border-b border-ink/10">
+            <Link href="/" onClick={() => setOpen(false)} className="focus-ring rounded-md text-sm font-black uppercase tracking-wide">Elvis Bitolo</Link>
+            <div className="flex items-center gap-2">
+              <button onClick={toggleTheme} aria-label="Toggle dark mode" className="focus-ring rounded-md p-2 text-ink/70 hover:text-ink"><ThemeIcon dark={dark} /></button>
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close navigation menu" className="focus-ring rounded-md border border-ink/15 p-2"><X size={22} /></button>
+            </div>
+          </div>
+          <nav aria-label="Mobile navigation links" className="section-shell flex flex-1 flex-col justify-center gap-1 py-8">
+            {navItems.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="focus-ring rounded-lg px-4 py-3.5 text-lg font-semibold transition-colors hover:bg-surface">{item.label}</Link>
+            ))}
+            <Link href="/#contact" onClick={() => setOpen(false)} className="focus-ring mt-5 inline-flex min-h-14 items-center justify-center rounded-full bg-copper px-6 py-4 text-base font-bold text-white shadow-sm transition hover:brightness-105">Get a quote</Link>
+            <a href="https://www.fiverr.com/users/fullstack_elvis/" target="_blank" rel="noopener noreferrer" className="focus-ring mt-3 inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-[#1dbf73]/40 px-6 py-4 text-base font-bold text-[#138a53] dark:text-[#5be0a0]"><FiverrMark size={24} />Hire me on Fiverr</a>
+          </nav>
+          <div className="section-shell shrink-0 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center text-xs text-ink/45">Software Developer · Nairobi, Kenya</div>
         </div>
       ) : null}
     </header>
